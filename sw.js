@@ -1,7 +1,7 @@
 /* Offline support for The Cosmic Jigsaw.
    Pages and scripts are fetched fresh from the network first, so updates show up straight away;
    the saved copy is used only when there is no connection. Bump VERSION to clear old caches. */
-const VERSION='cj-2026-12-10v';
+const VERSION='cj-2026-12-14a';
 const SHELL=[
 "./",
 "index.html",

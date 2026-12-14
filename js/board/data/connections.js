@@ -767,5 +767,12 @@ const LINKS=[
 ["Enchanted trees are guarded by spirits", "Yggdrasil, the world tree", "lore", "Trees at the heart of sacred stories."],
 ["Enchanted trees are guarded by spirits", "Nuno sa punso: don't disturb the mound", "same", "Beliefs that protect a natural place by warning people off."],
 ["Enchanted trees are guarded by spirits", "The White Lady of Balete Drive", "lore", "Balete trees and the spirits linked to them."],
-["Enchanted trees are guarded by spirits", "Cursed objects: Tutankhamun and the Hope Diamond", "same", "Misfortune said to follow those who disturb something sacred."]
+["Enchanted trees are guarded by spirits", "Cursed objects: Tutankhamun and the Hope Diamond", "same", "Misfortune said to follow those who disturb something sacred."],
+["Sky quakes are secret weapons or signs from above", "The Hum is a secret signal or weapon", "same", "Mystery sounds with no obvious source, often blamed on secret technology."],
+["Sky quakes are secret weapons or signs from above", "Meteor showers are omens or alien fleets", "lore", "Exploding meteors can cause sudden booms."],
+["Sky quakes are secret weapons or signs from above", "Earthquake lights are UFOs or omens", "same", "Strange earthquake-related lights and sounds."],
+["Sky quakes are secret weapons or signs from above", "HAARP weather control", "confused", "Booms are sometimes blamed on secret military projects."],
+["Sky quakes are secret weapons or signs from above", "Havana syndrome was caused by a secret energy weapon", "lore", "Unexplained sounds blamed on secret weapons."],
+["Sky quakes are secret weapons or signs from above", "You can hear the northern lights", "same", "Unusual sky sounds that turned out to have natural causes."],
+["Sky quakes are secret weapons or signs from above", "2012 Maya apocalypse", "lore", "Strange sounds shared online as signs of the end times."]
 ];
