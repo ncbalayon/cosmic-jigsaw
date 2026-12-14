@@ -36,9 +36,9 @@ function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]=
  ${media(t)}
  <div class="cp-cols"><div class="cp-main">
  <h2>${L?'Ang sinasabi':'The claim'}</h2><p class="cp-claim"${tla}>${L?L.claim:t.claim}</p>${L?'<p class="cp-dim cp-note-tl">The evidence below is in English.</p>':''}
- <h2>What the evidence shows</h2><ul class="cp-ev">${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
+ <h2>What the evidence shows</h2><ul class="cp-ev">${t.ev.map((e,i)=>`<li>${e}${cites(t,i)}</li>`).join('')}</ul>
  <div class="try"><b>Try it yourself.</b> ${t.test}</div>${t.note?`<div class="note"><b>The takeaway.</b> ${t.note}</div>`:''}
- ${t.src?`<h2>Sources</h2><ul class="srcs">${t.src.map(x=>`<li><a href="${x.u}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${x.t}</a></li>`).join('')}</ul>`:''}
+ ${t.src?`<h2>Sources</h2>${t.ci?'<p class="src-note">Numbers in the text point to these sources.</p>':''}<ol class="srcs">${t.src.map((x,j)=>`<li id="cpsrc-${j+1}"><a href="${x.u}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${x.t}</a></li>`).join('')}</ol>`:''}
  ${window.__readNext?window.__readNext(t):''}
  </div><aside class="cp-side">${conns(t.n)}</aside></div>`;
  mapBtn.hidden=false;
@@ -76,6 +76,11 @@ window.openCasePage=(i,from)=>open('t',i,{from});
 window.openNodePage=(j,from)=>open('n',j,{from});
 window.__cpJump=(k,i)=>open(k,i,{push:false});
 window.__cpCur=()=>cur;
+/* in-text citations: small numbered links after each piece of evidence, pointing to the numbered sources */
+function cites(t,i){const c=t.ci&&t.ci[i];if(!c||!c.length||!t.src)return'';return ' '+c.filter(j=>t.src[j]).map(j=>`<a class="cite" href="#cpsrc-${j+1}" data-src="${j+1}" title="${String(t.src[j].t).replace(/"/g,'&quot;')}">[${j+1}]</a>`).join('')}
+window.__cites=cites;
+el.addEventListener('click',ev=>{const a=ev.target.closest('a.cite');if(!a)return;ev.preventDefault();const li=el.querySelector('#cpsrc-'+a.dataset.src);if(!li)return;
+ li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')});
 window.__setCaseLang=v=>{lang=v==='tl'?'tl':'en';
  /* redraw an open case so its title and claim switch language right away */
  if(!el.hidden&&cur&&cur[0]==='t'&&T[cur[1]].tl){const y=el.scrollTop;renderCase(cur[1]);setSize(SIZE);if(origin==='map')mapBtn.hidden=true;el.scrollTop=y}};

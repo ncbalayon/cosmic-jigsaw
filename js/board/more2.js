@@ -34,7 +34,7 @@ function debate(on){const body=cp.querySelector('.cp-body');if(!body||!curT)retu
  body.classList.toggle('debating',on);if(!on){if(d)d.remove();return}
  const t=curT,v=VOF(t),P=PROMPTS[t.real?'r':t.v];
  if(!d){d=document.createElement('section');d.className='debate';const acts=cp.querySelector('.cp-debate').parentElement;acts&&body.contains(acts)?acts.insertAdjacentElement('afterend',d):body.prepend(d)}
- d.innerHTML=`<div class="db-cols"><div class="db-col db-for"><h3>The claim says</h3><p>${esc(t.claim)}</p><p class="db-w"><b>Where it comes from:</b> ${esc(t.w)}</p></div><div class="db-col db-against"><h3>The evidence says</h3><ul>${t.ev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ d.innerHTML=`<div class="db-cols"><div class="db-col db-for"><h3>The claim says</h3><p>${esc(t.claim)}</p><p class="db-w"><b>Where it comes from:</b> ${esc(t.w)}</p></div><div class="db-col db-against"><h3>The evidence says</h3><ul>${t.ev.map((x,i)=>`<li>${esc(x)}${window.__cites?window.__cites(t,i):''}</li>`).join('')}</ul></div></div>
  <div class="db-verdict"><span style="color:${v.c}">Verdict: ${esc(v.n)}</span>${t.test?`<span><b>Try it yourself:</b> ${esc(t.test)}</span>`:''}</div>
  <div class="db-q"><h3>Talk about it</h3><ol>${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
  d.scrollIntoView({block:'start',behavior:'smooth'})}
