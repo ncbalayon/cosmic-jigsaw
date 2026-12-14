@@ -47,14 +47,15 @@ function card(s){const o=open===s.id;
  <div class="acts"><button type="button" class="save">Save</button><span class="saved" aria-live="polite"></span><button type="button" class="del">Delete</button></div></div>`:''}</article>`}
 function wire(el){const id=+el.dataset.id,s=rows.find(r=>r.id===id);
  el.querySelector('.rd').onclick=e=>{e.stopPropagation();setRead([id],!s.is_read)};
- el.querySelector('.sum').onclick=()=>{open=open===id?null:id;draw();const n=app.querySelector(`.card[data-id="${id}"]`);if(n&&open)n.scrollIntoView({block:'nearest'})};
+ el.querySelector('.sum').onclick=()=>{open=open===id?null:id;if(open===id&&!s.is_read&&!noReadCol){setRead([id],true)}draw();const n=app.querySelector(`.card[data-id="${id}"]`);if(n&&open)n.scrollIntoView({block:'nearest'})};
  if(open!==id)return;let status=s.status;
  el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{status=b.dataset.v;el.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));el.querySelector('.saved').textContent='Not saved yet'});
  el.querySelector('textarea').oninput=()=>{el.querySelector('.saved').textContent='Not saved yet'};
  el.querySelector('.save').onclick=async()=>{const b=el.querySelector('.save'),reply=el.querySelector('textarea').value.trim()||null;b.disabled=true;
-  const {error}=await sb.from('suggestions').update({status,reply,updated_at:new Date().toISOString()}).eq('id',id);b.disabled=false;
+  const upd={status,reply,updated_at:new Date().toISOString()};if(!noReadCol)upd.is_read=true;
+  const {error}=await sb.from('suggestions').update(upd).eq('id',id);b.disabled=false;
   if(error){el.querySelector('.saved').textContent='Could not save: '+error.message;return}
-  Object.assign(s,{status,reply,updated_at:new Date().toISOString()});el.querySelector('.saved').textContent='Saved ✓';setTimeout(draw,700)};
+  Object.assign(s,upd);el.querySelector('.saved').textContent='Saved ✓';setTimeout(draw,700)};
  const d=el.querySelector('.del');d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Press again to delete';return}
   const {error}=await sb.from('suggestions').delete().eq('id',id);if(error){el.querySelector('.saved').textContent='Could not delete: '+error.message;return}rows=rows.filter(r=>r.id!==id);open=null;draw()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open!=null&&!e.target.closest('textarea')){open=null;draw()}});
