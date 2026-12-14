@@ -331,3 +331,40 @@ nav.site .links a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #2fd
 @keyframes srcflash{0%{background:#ffcf6b55}100%{background:transparent}}
 .src-note{font-size:.8rem;color:#8f8da8;margin:-4px 0 6px}
 @media print{.cp a.cite{color:#000}}
+
+/* ---------- batch 3: light pages, report button, belief poll, citation previews ---------- */
+.th-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.th-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.th-nav{width:32px;height:32px;margin-right:8px;border-radius:999px;border:1px solid #ffcf6b66;background:#ffcf6b0d;color:#ffcf6b;flex:none;padding:0}
+.th-nav:hover{background:#ffcf6b22}
+@media(max-width:420px){.th-nav{margin-right:4px;width:30px;height:30px}}
+.cp-report{color:#ff9a8a!important;border-color:#ff9a8a66!important}
+/* light theme: reading pages are inverted to light while pictures keep their real colours; the 3D map stays dark */
+html.light .cp,html.light body[data-view="about"] .band,html.light body[data-view="cases"] .band,html.light .qz,html.light .cite-tip{filter:invert(1) hue-rotate(180deg)}
+html.light .cp .media,html.light .cp img,html.light .cp video,html.light .cp canvas,html.light .band img,html.light .band svg.art,html.light .qz img,html.light .qz canvas{filter:invert(1) hue-rotate(180deg)}
+html.light .cp .media img,html.light .cp .media video,html.light .cp .media canvas{filter:none}
+.bp{margin:22px 0 6px;padding:16px 18px;border:1px solid #b8a8ff44;border-radius:12px;background:#b8a8ff0a;max-width:640px}
+.bp h2{margin:0 0 6px!important}
+.bp-q{margin:0 0 10px;font-size:17px;font-weight:600;color:var(--ink)}
+.bp-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bp-b{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid #b8a8ff88;background:transparent;color:#e8e2ff;font:600 13px var(--mono, monospace);cursor:pointer}
+.bp-b:hover{background:#b8a8ff1f}
+.bp-b[aria-pressed="true"]{background:#b8a8ff;color:#14142a;border-color:#b8a8ff}
+.bp-res{margin-top:12px}
+.bp-bar{height:12px;border-radius:999px;background:#2fd6c355;overflow:hidden}
+.bp-y{display:block;height:100%;background:#ffcf6b;border-radius:999px 0 0 999px;transition:width .5s ease}
+.bp-leg{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--dim)}
+.bp-leg b{color:var(--ink)}
+.bp-fine{margin:10px 0 0;font-size:12.5px;color:var(--dim)}
+.cite-tip{position:fixed;z-index:200;padding:10px 12px;border-radius:10px;background:#15152a;border:1px solid #3a3a5a;box-shadow:0 12px 30px #000a;color:#e8e6f8;font-size:13px;line-height:1.4;pointer-events:none}
+.cite-tip.touch{pointer-events:auto}
+.cite-tip b{display:block;font-weight:600;margin:2px 0}
+.cite-tip .ct-n{font:600 10.5px var(--mono, monospace);letter-spacing:.1em;text-transform:uppercase;color:#2fd6c3}
+.cite-tip .ct-h{color:#a3a1b8;font-size:12px}
+.cite-tip .ct-acts{display:flex;gap:10px;margin-top:8px}
+.cite-tip .ct-acts a,.cite-tip .ct-acts button{flex:1;text-align:center;padding:7px 8px;border-radius:8px;border:1px solid #2fd6c366;background:#2fd6c314;color:#bff5ee;font:600 12px inherit;text-decoration:none;cursor:pointer}
+@media print{.bp,.cite-tip,.cp-report,.th-btn{display:none!important}}
+html.light body[data-view="about"],html.light body[data-view="cases"]{background:#f8f8f2}
+html.light body[data-view="about"] .band,html.light body[data-view="cases"] .band{background:#07070d}
+html.light body[data-view="about"] .iris,html.light body[data-view="cases"] .iris{opacity:0}
+@media(max-width:400px){.th-nav{display:none}}

@@ -1,4 +1,4 @@
-/* Theme: Hidden objects and doom (19 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Hidden objects and doom (20 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Nibiru doomsday",ci:[[0],[0],[0]],src:[{"t": "Wikipedia: Nibiru cataclysm", "u": "https://en.wikipedia.org/wiki/Nibiru_cataclysm"}],m:[{"t": "svg", "k": "nibiru", "c": "Illustration of the claim. Not to scale."}],c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
   claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
@@ -125,5 +125,12 @@ T.push(
   claim:"The French seer Nostradamus accurately predicted Napoleon, Hitler, 9/11 and events still to come in his 1555 book of verses.",
   ev:["Nostradamus published Les Prophéties in 1555, a collection of nearly 1,000 four-line verses called quatrains.","The verses are vague, poetic and mostly undated, so they can be fitted to many different events after the fact.","Famous 'hits' often rely on loose translations or misspellings. 'Hister', said to mean Hitler, was the Latin name for the River Danube.","Claimed predictions of 9/11 circulated online in 2001 using verses that Nostradamus never wrote.","No one has used the quatrains to predict a specific event before it happened."],
   test:"Pick a random quatrain and try to match it to a news event this year. Notice how easy it is.",
-  note:"Nostradamus was a real Renaissance physician and astrologer. His fame grows each time an event is matched to his verses after the fact."}
+  note:"Nostradamus was a real Renaissance physician and astrologer. His fame grows each time an event is matched to his verses after the fact."},
+ {n:"The Moon never turns, so it must be fake",ci:[[0],[0],[0],[1],[2,3]],c:2,v:3,w:"Social media posts since the 2010s",
+  m:[{"t":"svg","k":"tidallock","c":"Illustration of the Earth with the Moon shown at four points in its orbit, a marked crater always facing Earth, and a small arrow showing the Moon spinning once per orbit."}],
+  src:[{"t":"Wikipedia: Tidal locking","u":"https://en.wikipedia.org/wiki/Tidal_locking"},{"t":"Wikipedia: Far side of the Moon","u":"https://en.wikipedia.org/wiki/Far_side_of_the_Moon"},{"t":"Wikipedia: Luna 3","u":"https://en.wikipedia.org/wiki/Luna_3"},{"t":"Wikipedia: Chang'e 4","u":"https://en.wikipedia.org/wiki/Chang%27e_4"}],
+  claim:"Because we always see the same face of the Moon, it cannot be a real spinning world. It must be a hologram, a projection or an artificial object.",
+  ev:["We always see the same face of the Moon because it spins exactly once for each orbit around Earth. This is called tidal locking.", "Over billions of years, Earth's gravity raised slight bulges on the Moon and slowed its spin until its spin matched its orbit.", "Tidal locking is common. Many moons are locked to their planets, including large moons of Saturn, and Pluto and its moon Charon are locked to each other.", "The Moon does turn: seen from the Sun, every side gets daylight during each month. The far side is not dark, just hidden from us.", "The Soviet probe Luna 3 photographed the far side in 1959, and China's Chang'e 4 became the first spacecraft to land there, in 2019."],
+  test:"Walk around a chair while always facing it. Notice that you also turned around once. That is what the Moon does.",
+  note:"Placed on the 'debunked' ring: the effect is well understood and seen all over the Solar System."}
 );

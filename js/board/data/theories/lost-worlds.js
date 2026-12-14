@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (52 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (53 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",ci:[[0],[1,2],[0]],c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -386,5 +386,12 @@ T.push(
   claim:"King Richard III had his two young nephews, Edward V and Richard of Shrewsbury, secretly murdered in the Tower of London in 1483 to take the throne.",
   ev:["The two boys were placed in the Tower in 1483 and were not seen in public afterwards. Their uncle became King Richard III.","Tudor-era writers, and later Shakespeare, blamed Richard. The Tudors had reason to paint him badly, since Henry VII took the throne from him.","In 1674 workers found the bones of two children in the Tower. They were buried in Westminster Abbey but have never been DNA tested.","Richard III's own skeleton was found under a car park in Leicester in 2012 and identified with DNA, but that does not answer what happened to the boys.","Other suspects include Henry VII and the Duke of Buckingham, and some researchers argue one or both princes survived. Historians remain divided."],
   test:"Read accounts written soon after 1483, and notice who wrote them and when.",
-  note:"Placed on the 'untestable' ring for now: unless new documents or DNA tests appear, the evidence may never settle it."}
+  note:"Placed on the 'untestable' ring for now: unless new documents or DNA tests appear, the evidence may never settle it."},
+ {n:"The Baigong pipes were built by aliens",ci:[[0],[0,2],[0],[1,2],[3]],c:8,v:2,w:"Reported from the late 1990s; Qinghai, China",
+  m:[{"t":"svg","k":"baigong","c":"Illustration of a reddish rocky hillside with a cave opening and rust-coloured tubes sticking out of the rock, and a cut-away tube showing tree-ring patterns inside."}],
+  src:[{"t":"Wikipedia: Baigong pipes","u":"https://en.wikipedia.org/wiki/Baigong_pipes"},{"t":"Atlas Obscura: Baigong Pipes","u":"https://atlasobscura.com/places/baigong-pipes"},{"t":"Explorersweb: No, China's Baigong pipes aren't alien artifacts","u":"https://explorersweb.com/no-chinas-baigong-pipes-arent-alien-artifacts/"},{"t":"Skeptoid: The Baigong Pipes","u":"https://skeptoid.com/episodes/4181"}],
+  claim:"Ancient iron pipes found in the rocks of Mount Baigong in western China are the remains of an alien base built thousands of years ago.",
+  ev:["Near Mount Baigong, about 40 km from the city of Delingha in Qinghai province, pipe-like tubes stick out of rock around caves and near a salt lake.", "Because the tubes look rusty and the area had no known ancient towns, stories from the late 1990s claimed they were iron pipes left by visitors from space.", "A reported analysis found about 30% iron oxide with large amounts of silica and calcium oxide. That is what you would expect from iron-stained rock, not from manufactured metal.", "Later researchers reported plant material and tree-ring-like patterns inside the tubes, and concluded they are fossil casts of tree roots, carried there by an ancient lake and later hardened with iron minerals.", "Calling something unexplained does not make it alien. Natural explanations were found once people looked closely."],
+  test:"Look up how tree roots can become fossil casts in sandstone. Compare photos with pictures of the Baigong pipes.",
+  note:"Placed on the 'misread' ring: an odd natural formation given an alien story."}
 );

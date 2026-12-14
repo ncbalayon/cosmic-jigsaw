@@ -92,7 +92,7 @@ el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-cmp')&&cur&&cur[0]==='t'){window.openCompare&&window.openCompare(cur[1]);return}
  const sz=ev.target.closest('.cp-sz');if(sz){setSize(SIZE+(+sz.dataset.d));return}
  if(ev.target.closest('.cp-lang')){lang=lang==='tl'?'en':'tl';if(cur&&cur[0]==='t')renderCase(cur[1]);const b=el.querySelector('.cp-lang');if(b)b.focus({preventScroll:true});return}
- const sh=ev.target.closest('.cp-share');if(sh&&cur){const name=cur[0]==='t'?T[cur[1]].n:NODES[cur[1]].n,u=pageUrl(name);
+ const sh=ev.target.closest('.cp-share');if(sh&&cur){const name=cur[0]==='t'?T[cur[1]].n:NODES[cur[1]].n,u=cur[0]==='t'&&window.__shareUrl?window.__shareUrl(name):pageUrl(name);
   const done=()=>{sh.textContent='Link copied';setTimeout(()=>{sh.textContent='Share'},1800)};
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:name+' · The Cosmic Jigsaw',url:u}).catch(()=>{})}
   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link:',u))}else prompt('Copy this link:',u);return}

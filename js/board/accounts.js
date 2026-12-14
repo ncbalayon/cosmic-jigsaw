@@ -71,19 +71,22 @@ me.body.addEventListener('click',async e=>{const b=e.target.closest('.ac-a');if(
  if(a==='del'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Press again to confirm';return}
   await sb.from('suggestions').delete().eq('user_id',user.id);await sb.from('progress').delete().eq('user_id',user.id);me.close();await sb.auth.signOut()}});
 /* ---------- suggestions ---------- */
-function openSuggest(caseName){if(!user){drawSignIn('Sign in to send a suggestion and follow its progress.');si.body.insertAdjacentHTML('beforeend',`<p class="ac-fine">Prefer not to sign in? <a href="mailto:ncbalayon@gmail.com?subject=Suggestion%20for%20The%20Cosmic%20Jigsaw">Email your suggestion instead</a>.</p>`);si.open();return}
+function openSuggest(caseName,kind){if(!user){drawSignIn('Sign in to send a suggestion and follow its progress.');si.body.insertAdjacentHTML('beforeend',`<p class="ac-fine">Prefer not to sign in? <a href="mailto:ncbalayon@gmail.com?subject=Suggestion%20for%20The%20Cosmic%20Jigsaw">Email your suggestion instead</a>.</p>`);si.open();return}
  const cur=caseName||(window.__cpCur&&!document.getElementById('casepage').hidden&&window.__cpCur()&&window.__cpCur()[0]==='t'?T[window.__cpCur()[1]].n:'');
  sg.body.innerHTML=`<h2 class="xp-h">Send a suggestion</h2><p class="xp-sub">Suggest a new case, point out a mistake or ask for a feature. You can follow its status in your account.</p>
  <form class="ac-form"><label>What is it about?<select name="kind"><option value="new case">A new case</option><option value="correction">A correction to a case</option><option value="feature">A feature for the site</option><option value="other">Something else</option></select></label>
  <label>Title<input name="title" required minlength="3" maxlength="140" placeholder="e.g. Add the Tunguska event"></label>
  <label>Related case (optional)<input name="case_name" list="ac-cases" value="${esc(cur)}" placeholder="Start typing a case name"></label><datalist id="ac-cases">${T.map(t=>`<option value="${esc(t.n)}">`).join('')}</datalist>
  <label>Details<textarea name="body" required minlength="10" maxlength="4000" rows="6" placeholder="What should change or be added? Links to good sources help a lot."></textarea></label>
- <button type="submit" class="ac-send">Send suggestion</button></form>`;sg.open()}
+ <button type="submit" class="ac-send">Send suggestion</button></form>`;if(kind){const k=sg.body.querySelector('select[name=kind]');if(k)k.value=kind;const ti=sg.body.querySelector('input[name=title]');if(ti&&kind==='correction'&&cur)ti.value='Mistake in: '+cur.slice(0,120)}sg.open()}
 sg.body.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.ac-send'),fd=new FormData(f);b.disabled=true;b.textContent='Sending…';
  const row={kind:fd.get('kind'),title:String(fd.get('title')).trim(),body:String(fd.get('body')).trim(),case_name:String(fd.get('case_name')||'').trim()||null,display_name:name()};
  const {error}=await sb.from('suggestions').insert(row);
  if(error){b.disabled=false;b.textContent='Send suggestion';alertIn(f,'Could not send: '+error.message)}else{f.innerHTML='<p class="ac-msg ok">Thank you! Your suggestion was sent. You can check its status any time in your account.</p>';sg.el.querySelector('.qz-x').focus({preventScroll:true})}});
 window.openSuggest=openSuggest;
+/* shared with more3.js: the Supabase client, the signed-in user and the sign-in box */
+window.__acct=()=>({sb:ready?sb:null,user});window.__signIn=r=>{if(!ready)return;drawSignIn(r);si.open()};
+const fire=()=>{try{document.dispatchEvent(new CustomEvent('cj-auth',{detail:{user}}))}catch(e){}};
 /* the existing "Suggest a case" link opens the form instead of email */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:ncbalayon@gmail.com?subject=Case%20suggestion"]');if(!a||!ready||a.closest('.acsign'))return;e.preventDefault();openSuggest()},true);
 /* ---------- owner-only Inbox button in the top bar, with the number of new suggestions ---------- */
@@ -103,8 +106,8 @@ btn.addEventListener('click',()=>{if(!ready)return;[si,me,sg].forEach(o=>{if(!o.
 /* ---------- load Supabase only when it is set up ---------- */
 const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.async=true;
 s.onload=async()=>{sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});ready=true;
- const {data}=await sb.auth.getSession();user=data.session&&data.session.user;paint();if(user){pull();checkAdmin()}
- sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session&&session.user;paint();if(!user)inbox.hidden=true;if(user&&!was){pull();si.close();checkAdmin()}
+ const {data}=await sb.auth.getSession();user=data.session&&data.session.user;paint();if(user){pull();checkAdmin()};fire()
+ sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session&&session.user;paint();if(!!was!==!!user)fire();if(!user)inbox.hidden=true;if(user&&!was){pull();si.close();checkAdmin()}
   if(ev==='SIGNED_IN'){try{const h=sessionStorage.getItem('cj-after-signin');sessionStorage.removeItem('cj-after-signin');if(h&&!location.hash)location.hash=h}catch(x){}}})};
 s.onerror=()=>{btn.hidden=true};document.head.appendChild(s);
 })();
