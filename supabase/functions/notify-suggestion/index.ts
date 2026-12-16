@@ -2,6 +2,7 @@
 // Called by a Supabase Database Webhook on INSERT into public.suggestions.
 // Needs two secrets (Edge Functions > Secrets): RESEND_API_KEY and HOOK_SECRET.
 // Optional secrets: ALERT_TO (default ncbalayon@gmail.com), ALERT_FROM (default onboarding@resend.dev).
+const LABEL: Record<string, string> = { "new case": "New case idea", "correction": "Mistake reported", "feature": "Feature request", "other": "New suggestion" };
 const esc = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 Deno.serve(async (req: Request) => {
@@ -17,7 +18,7 @@ Deno.serve(async (req: Request) => {
   const r = payload.record;
 
   const html = `<h2 style="font-family:sans-serif">New suggestion on The Cosmic Jigsaw</h2>
-<p style="font-family:sans-serif"><b>Type:</b> ${esc(r.kind)}<br><b>From:</b> ${esc(r.display_name)}${r.email ? " (" + esc(r.email) + ")" : ""}<br>
+<p style="font-family:sans-serif"><b>Type:</b> ${esc(LABEL[String(r.kind)] || r.kind)}<br><b>From:</b> ${esc(r.display_name)}${r.email ? " (" + esc(r.email) + ")" : ""}<br>
 ${r.case_name ? "<b>Case:</b> " + esc(r.case_name) + "<br>" : ""}<b>Title:</b> ${esc(r.title)}</p>
 <p style="font-family:sans-serif;white-space:pre-wrap">${esc(r.body)}</p>
 <p style="font-family:sans-serif"><a href="https://neilbalayon.github.io/cosmic-jigsaw/admin.html">Open the inbox</a></p>`;
@@ -28,7 +29,7 @@ ${r.case_name ? "<b>Case:</b> " + esc(r.case_name) + "<br>" : ""}<b>Title:</b> $
     body: JSON.stringify({
       from: `Cosmic Jigsaw <${Deno.env.get("ALERT_FROM") || "onboarding@resend.dev"}>`,
       to: [Deno.env.get("ALERT_TO") || "ncbalayon@gmail.com"],
-      subject: `New ${String(r.kind || "suggestion")}: ${String(r.title || "").slice(0, 80)}`,
+      subject: `${LABEL[String(r.kind)] || "New suggestion"}: ${String(r.title || "").slice(0, 80)}`,
       html,
     }),
   });
