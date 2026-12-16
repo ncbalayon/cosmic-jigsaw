@@ -44,6 +44,6 @@ for m in M:
 </main></body></html>
 '''
     open(os.path.join(root,'c',m['s']+'.html'),'w',encoding='utf-8').write(page)
-urls=[B]+[B+'c/'+m['s']+'.html' for m in M]+[B+'privacy.html']
+urls=[B]+[B+'c/'+m['s']+'.html' for m in M]+[B+'book.html',B+'privacy.html']
 open(os.path.join(root,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>%s</loc></url>\n'%e(x) for x in urls)+'</urlset>\n')
 print(len(M),'pages')

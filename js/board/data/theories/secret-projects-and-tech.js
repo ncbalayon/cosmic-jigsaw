@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (30 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (31 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",ci:[[0],[0],[0]],c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -210,5 +210,12 @@ T.push(
   claim:"The Georgia Guidestones revealed a secret elite plan to cut the world's population down to 500 million.",
   ev:["The Georgia Guidestones were a granite monument in Elbert County, Georgia, about 5.9 metres tall, built in 1980 and sometimes called an 'American Stonehenge'.", "A person using the made-up name 'R. C. Christian' paid for them. The stones carried ten guidelines in several languages, the first being to keep humanity under 500,000,000.", "Their creators said they feared a coming disaster and wanted the stones to guide survivors. The text is advice carved in stone, not a plan with any power behind it.", "Because of the population line, the monument became a target of conspiracy claims, and was vandalised many times.", "On 6 July 2022 an explosion damaged the monument, and it was then taken down for safety."],
   test:"Read the ten guidelines in full. Which ones are about population, and which about other topics? Who could carry any of them out?",
-  note:"Placed on the 'misread' ring: a real and odd monument, but no evidence that it was a secret plan."}
+  note:"Placed on the 'misread' ring: a real and odd monument, but no evidence that it was a secret plan."},
+ {n:"The Hindenburg was sabotaged",ci:[[0],[0],[0],[0]],c:7,v:2,w:"Lakehurst, New Jersey, 6 May 1937",
+  m:[{"t":"svg","k":"hindenburg","c":"Illustration of a huge silver airship near a mooring mast at dusk, a small blue glow near its tail, and light rain falling."}],
+  src:[{"t":"Wikipedia: Hindenburg disaster","u":"https://en.wikipedia.org/wiki/Hindenburg_disaster"}],
+  claim:"The giant German airship Hindenburg did not burn by accident. Someone planted a bomb or set the fire on purpose.",
+  ev:["On 6 May 1937 the hydrogen-filled airship Hindenburg caught fire while trying to dock at Lakehurst, New Jersey. 35 of the 97 people on board died, plus one person on the ground.", "At the time, sabotage was often suggested, including by Hugo Eckener, the former head of the Zeppelin Company.", "Witnesses described rain, a fluttering in the fabric as if gas was leaking, and a dim blue glow that may have been static electricity, just before the fire.", "The most widely accepted explanation is that leaking hydrogen was lit by a spark of static electricity. No evidence of a bomb was ever found."],
+  test:"Look up what St. Elmo's fire is and when it appears. Why would a wet airship landing in a storm be at risk?",
+  note:"Placed on the 'misread' ring: a real disaster with a likely accidental cause."}
 );

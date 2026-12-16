@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{if(localStorage.getItem("cj-theme")==="light")document.documentElement.classList.add("light");if(localStorage.getItem("cj-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
+<script>try{if(localStorage.getItem("cj-theme")==="light")document.documentElement.classList.add("light");if(localStorage.getItem("cj-calm")==="1")document.documentElement.classList.add("calm");if(localStorage.getItem("cj-class")==="1")document.documentElement.classList.add("classroom")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Cosmic Jigsaw: Conspiracy Theories, Myths and Legends of the Universe in 3D</title>
 <meta name="description" content="An interactive 3D map of over 300 conspiracy theories, myths and legends about the universe, each placed by how well the evidence supports it.">
@@ -131,7 +131,7 @@
 <p class="lead">Four rings, from inside out. A piece's ring reflects the strongest evidence available today, not how many people believe it. Conspiracies proven by records are marked Confirmed true.</p>
 <div class="legend" id="legend"></div>
 <div class="cod" id="cod" hidden></div>
-<div class="gplay"><button id="rnd" type="button">Surprise me</button><button id="quizgo" class="q" type="button">Take the quiz</button><button id="timego" type="button">Timeline</button><button id="statsgo" type="button">Stats</button><button id="glossgo" type="button">Glossary</button><button id="cmpgo" type="button">Compare</button><button id="mapgo" type="button">Theme maps</button><button id="badgego" type="button">Badges</button><button id="listgo" type="button">My list</button><button id="newgo" type="button">What's new</button><button id="daygo" type="button">On this day</button><button id="keysgo" type="button" class="keysgo" aria-label="Keyboard shortcuts">Shortcuts</button><button id="belgo" type="button">Most believed</button><button id="calmgo" type="button" aria-pressed="false">Calm motion</button><a class="suggest" href="mailto:ncbalayon@gmail.com?subject=Case%20suggestion%20for%20The%20Cosmic%20Jigsaw&amp;body=Theory%2C%20myth%20or%20legend%3A%0A%0AWhere%20I%20heard%20about%20it%3A%0A%0AAny%20links%20or%20sources%3A%0A">Suggest a case</a></div>
+<div class="gplay"><button id="rnd" type="button">Surprise me</button><button id="quizgo" class="q" type="button">Take the quiz</button><button id="timego" type="button">Timeline</button><button id="statsgo" type="button">Stats</button><button id="glossgo" type="button">Glossary</button><button id="cmpgo" type="button">Compare</button><button id="mapgo" type="button">Theme maps</button><button id="badgego" type="button">Badges</button><button id="listgo" type="button">My list</button><button id="newgo" type="button">What's new</button><button id="daygo" type="button">On this day</button><button id="keysgo" type="button" class="keysgo" aria-label="Keyboard shortcuts">Shortcuts</button><button id="belgo" type="button">Most believed</button><button id="calmgo" type="button" aria-pressed="false">Calm motion</button><button id="worldgo" type="button">World map</button><button id="mofgo" type="button">Myth or fact?</button><button id="lbgo" type="button">Leaderboard</button><button id="bookgo" type="button">Book (PDF)</button><button id="classgo" type="button" aria-pressed="false">Classroom mode</button><a class="suggest" href="mailto:ncbalayon@gmail.com?subject=Case%20suggestion%20for%20The%20Cosmic%20Jigsaw&amp;body=Theory%2C%20myth%20or%20legend%3A%0A%0AWhere%20I%20heard%20about%20it%3A%0A%0AAny%20links%20or%20sources%3A%0A">Suggest a case</a></div>
 <div class="gfilter"><input id="gq" type="search" placeholder="Filter the list" aria-label="Filter the list of theories"><div class="vchips" id="gv"></div><span id="gcount" aria-live="polite"></span></div>
 <div class="grid" id="grid"></div>
 </div></section>
@@ -182,6 +182,8 @@
 <script src="js/board/data/people-and-checkers.js"></script>
 <script src="js/board/data/trails.js"></script>
 <script src="js/board/data/whats-new.js"></script>
+<script src="js/board/data/places.js"></script>
+<script src="js/board/data/world.js"></script>
 <script src="js/board/ui.js"></script>
 <script src="js/board/scene3d.js"></script>
 <script src="js/board/links.js"></script>
@@ -195,6 +197,7 @@
 <script src="js/board/accounts.js"></script>
 <script src="js/board/more3.js"></script>
 <script src="js/board/more4.js"></script>
+<script src="js/board/more5.js"></script>
 <script src="js/board/helper.js"></script>
 <script src="js/board/pages.js"></script>
 <script src="js/board/iris.js"></script>

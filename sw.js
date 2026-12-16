@@ -1,7 +1,7 @@
 /* Offline support for The Cosmic Jigsaw.
    Pages and scripts are fetched fresh from the network first, so updates show up straight away;
    the saved copy is used only when there is no connection. Bump VERSION to clear old caches. */
-const VERSION='cj-2026-12-16a';
+const VERSION='cj-2026-12-16b';
 const SHELL=[
 "./",
 "index.html",
@@ -42,7 +42,7 @@ const SHELL=[
 "js/board/more2.js",
 "js/board/data/whats-new.js",
 "js/board/config.js",
-"js/board/accounts.js","js/board/more3.js","js/board/more4.js",
+"js/board/accounts.js","js/board/more3.js","js/board/more4.js","js/board/more5.js","js/board/data/places.js","js/board/data/world.js",
 "js/board/pages.js"
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});

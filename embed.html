@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Cosmic Jigsaw case card</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eceaf5}
+.card{max-width:560px;margin:0 auto;background:#0d0d18;border:1px solid #2a2a40;border-radius:14px;overflow:hidden}
+.art svg{display:block;width:100%;height:auto}
+.in{padding:14px 18px 16px}
+.k{font:600 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a3a1b8}
+h1{font-size:20px;line-height:1.25;margin:6px 0 8px}
+.ring{display:inline-block;font:700 11px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:3px 9px}
+.claim{margin:10px 0 12px;color:#d4d2e4}
+.ev{margin:0 0 12px;color:#bdbbd0;font-size:14px}
+a.go{display:inline-block;padding:8px 14px;border-radius:999px;background:#2fd6c3;color:#06201d;font-weight:700;text-decoration:none}
+.by{display:block;margin-top:10px;font-size:12px;color:#8f8da8}
+.missing{padding:24px;text-align:center}
+</style></head><body>
+<div id="out" class="card"><p class="missing">Loading…</p></div>
+<script src="js/board/data/rings-and-themes.js"></script>
+<script src="js/board/data/theories/shape-of-the-world.js"></script>
+<script src="js/board/data/theories/space-travel-hoaxes.js"></script>
+<script src="js/board/data/theories/hidden-objects-and-doom.js"></script>
+<script src="js/board/data/theories/aliens-and-cover-ups.js"></script>
+<script src="js/board/data/theories/nature-of-the-cosmos.js"></script>
+<script src="js/board/data/theories/alien-beings.js"></script>
+<script src="js/board/data/theories/spirits-and-the-unseen.js"></script>
+<script src="js/board/data/theories/secret-projects-and-tech.js"></script>
+<script src="js/board/data/theories/lost-worlds.js"></script>
+<script src="js/board/data/theories/myths-and-legends.js"></script>
+<script src="js/board/art.js"></script>
+<script>
+(function(){
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const want=new URLSearchParams(location.search).get('c')||'';
+const t=T.find(x=>slug(x.n)===want);const out=document.getElementById('out');
+const site=location.href.split('?')[0].replace(/embed\.html$/,'');
+if(!t){out.innerHTML='<p class="missing">This case could not be found. <a href="'+esc(site)+'" target="_blank" rel="noopener" style="color:#2fd6c3">Open The Cosmic Jigsaw</a></p>';return}
+const v=VOF(t),m=(t.m||[]).find(x=>x.t==='svg'),art=m&&ART[m.k]?ART[m.k]:'';
+const link=site+'c/'+slug(t.n)+'.html';
+out.innerHTML=`${art?`<div class="art" role="img" aria-label="${esc(m.c||t.n)}">${art}</div>`:''}<div class="in"><span class="k">${esc(CATS[t.c].n)}</span><h1>${esc(t.n)}</h1><span class="ring" style="color:${v.c}">${esc(v.n)}</span><p class="claim">${esc(t.claim||'')}</p>${t.ev&&t.ev[0]?`<p class="ev">${esc(t.ev[0])}</p>`:''}<a class="go" href="${esc(link)}" target="_blank" rel="noopener">Read the evidence</a><span class="by">From The Cosmic Jigsaw, a 3D map of conspiracy theories, myths and legends</span></div>`;
+document.title=t.n+' · The Cosmic Jigsaw';
+})();
+</script>
+</body></html>

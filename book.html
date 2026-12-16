@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cosmic Jigsaw: the book</title>
+<meta name="description" content="Every case from The Cosmic Jigsaw in one printable book: claims, evidence, pictures and sources.">
+<style>
+@page{size:A4;margin:16mm 15mm}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ec;color:#1c1b22;font:11pt/1.55 Georgia,'Times New Roman',serif}
+main{max-width:780px;margin:0 auto;background:#fff;padding:40px 48px;box-shadow:0 4px 30px #0001}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:780px;margin:0 auto;padding:10px 14px;background:#1c1b22;color:#fff;font:14px system-ui,sans-serif}
+.bar button,.bar a{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:0;background:#2fd6c3;color:#06201d;cursor:pointer;text-decoration:none}
+.bar a{background:transparent;color:#fff;border:1px solid #fff6}
+.cover{min-height:900px;display:flex;flex-direction:column;justify-content:center;text-align:center;break-after:page}
+.cover h1{font:700 44pt/1.05 system-ui,sans-serif;letter-spacing:.02em;margin:0 0 10px}
+.cover p{font-size:13pt;color:#555;margin:4px 0}
+.cover .stats{margin-top:30px;font:12pt system-ui,sans-serif;color:#333}
+h2.part{font:700 22pt system-ui,sans-serif;margin:0 0 6px;break-before:page;padding-top:6px;border-bottom:3px solid #1c1b22}
+.part-d{color:#555;margin:0 0 18px}
+.toc{break-after:page}
+.toc h2{font:700 20pt system-ui,sans-serif}
+.toc ol{padding-left:20px}.toc li{margin:2px 0}.toc a{color:inherit;text-decoration:none}
+.toc .th{font:700 12pt system-ui,sans-serif;margin:14px 0 4px}
+article{break-inside:avoid-page;padding:22px 0 18px;border-bottom:1px solid #ddd}
+article h3{font:700 16pt/1.2 system-ui,sans-serif;margin:0 0 4px}
+.meta{font:9.5pt system-ui,sans-serif;color:#666;margin-bottom:8px}
+.ring{display:inline-block;font:700 8.5pt system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;margin-right:6px}
+.art{margin:8px 0 10px;border-radius:8px;overflow:hidden;break-inside:avoid}
+.art svg{display:block;width:100%;height:auto}
+.claim{font-style:italic;margin:6px 0 8px}
+h4{font:700 10pt system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#444;margin:10px 0 4px}
+ul.ev{margin:0;padding-left:20px}ul.ev li{margin:3px 0}
+sup{font-size:7.5pt;color:#555}
+.try{background:#f2f7f6;border-left:3px solid #2fa597;padding:6px 10px;margin:10px 0 0;font-size:10pt}
+.note{font-size:10pt;color:#444;margin:6px 0 0}
+ol.src{font:9pt/1.4 system-ui,sans-serif;color:#444;padding-left:18px;margin:4px 0 0;word-break:break-word}
+ol.src a{color:#1a5c86}
+.loading{text-align:center;padding:60px;font:14px system-ui,sans-serif;color:#666}
+@media print{body{background:#fff}.bar{display:none}main{box-shadow:none;padding:0;max-width:none}.cover{min-height:240mm}a{color:inherit}}
+@media (max-width:640px){main{padding:24px 18px}.cover{min-height:70vh}.cover h1{font-size:32pt}}
+</style></head><body>
+<div class="bar"><span>The Cosmic Jigsaw: the book</span><span><a href="./">Back to the site</a> <button type="button" id="pdf">Save as PDF / Print</button></span></div>
+<main id="book"><p class="loading">Building the book… This can take a few seconds.</p></main>
+<script src="js/board/data/rings-and-themes.js"></script>
+<script src="js/board/data/theories/shape-of-the-world.js"></script>
+<script src="js/board/data/theories/space-travel-hoaxes.js"></script>
+<script src="js/board/data/theories/hidden-objects-and-doom.js"></script>
+<script src="js/board/data/theories/aliens-and-cover-ups.js"></script>
+<script src="js/board/data/theories/nature-of-the-cosmos.js"></script>
+<script src="js/board/data/theories/alien-beings.js"></script>
+<script src="js/board/data/theories/spirits-and-the-unseen.js"></script>
+<script src="js/board/data/theories/secret-projects-and-tech.js"></script>
+<script src="js/board/data/theories/lost-worlds.js"></script>
+<script src="js/board/data/theories/myths-and-legends.js"></script>
+<script src="js/board/art.js"></script>
+<script>
+(function(){
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const darken=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#333';const n=parseInt(m[1],16);const f=x=>Math.round(x*.62).toString(16).padStart(2,'0');return '#'+f(n>>16)+f((n>>8)&255)+f(n&255)};
+const by=CATS.map((c,i)=>({c,i,list:T.filter(t=>t.c===i).sort((a,b)=>a.n.localeCompare(b.n))})).filter(g=>g.list.length);
+const date=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+let h=`<section class="cover"><h1>THE COSMIC JIGSAW</h1><p>Theories, myths and legends of the universe, mapped against the evidence</p><p>by Neil Christian P. Balayon</p><p class="stats">${T.length} cases · ${CATS.length} themes · printed ${esc(date)}</p><p style="font-size:10pt;color:#777;margin-top:30px">neilbalayon.github.io/cosmic-jigsaw</p></section>`;
+h+=`<section class="toc"><h2>Contents</h2>${by.map(g=>`<p class="th">${esc(g.c.n)}</p><ol>${g.list.map(t=>`<li><a href="#${slug(t.n)}">${esc(t.n)}</a></li>`).join('')}</ol>`).join('')}</section>`;
+for(const g of by){h+=`<h2 class="part">${esc(g.c.n)}</h2>${g.c.d?`<p class="part-d">${esc(g.c.d)}</p>`:''}`;
+ for(const t of g.list){const v=VOF(t),m=(t.m||[]).find(x=>x.t==='svg'),art=m&&ART[m.k]?ART[m.k]:'';
+  const ev=(t.ev||[]).map((e,i)=>{const c=(t.ci&&t.ci[i])||[];return `<li>${esc(e)}${c.length?` <sup>[${c.map(n=>n+1).join(', ')}]</sup>`:''}</li>`}).join('');
+  h+=`<article id="${slug(t.n)}"><h3>${esc(t.n)}</h3><div class="meta"><span class="ring" style="color:${darken(v.c)}">${esc(v.n)}</span>${esc(t.w||'')}</div>${art?`<div class="art">${art}</div>`:''}
+  ${t.claim?`<p class="claim">${esc(t.claim)}</p>`:''}${ev?`<h4>What the evidence shows</h4><ul class="ev">${ev}</ul>`:''}
+  ${t.test?`<p class="try"><b>Try it yourself.</b> ${esc(t.test)}</p>`:''}${t.note?`<p class="note"><b>The takeaway.</b> ${esc(t.note)}</p>`:''}
+  ${t.src&&t.src.length?`<h4>Sources</h4><ol class="src">${t.src.map(s=>`<li>${esc(s.t)}<br><a href="${esc(s.u)}">${esc(s.u)}</a></li>`).join('')}</ol>`:''}</article>`}}
+document.getElementById('book').innerHTML=h;
+document.getElementById('pdf').onclick=()=>window.print();
+})();
+</script>
+</body></html>

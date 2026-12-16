@@ -58,7 +58,7 @@ async function drawMe(){const d=readLocal();
  <p class="ac-fine">Your progress is saved to your account and syncs on every device where you sign in.</p>
  <div class="ac-acts"><a class="ac-a ac-admin" href="admin.html" hidden>Suggestions inbox</a><button type="button" class="ac-a" data-a="suggest">Send a suggestion</button><button type="button" class="ac-a" data-a="badges">My badges</button><button type="button" class="ac-a" data-a="list">My list</button><button type="button" class="ac-a" data-a="out">Sign out</button></div>
  <h3 class="wn-d">Your suggestions</h3><div class="ac-sugs"><p class="ac-fine">Loading…</p></div>
- <details class="ac-danger"><summary>Delete my data</summary><p class="ac-fine">This removes your saved progress and suggestions from the site's database and signs you out. Your progress on this device stays.</p><button type="button" class="ac-a ac-del" data-a="del">Delete my data</button></details>`;
+ <details class="ac-danger"><summary>Delete my data</summary><p class="ac-fine">This removes your saved progress, suggestions, poll answers and leaderboard score from the site's database and signs you out. Your progress on this device stays.</p><button type="button" class="ac-a ac-del" data-a="del">Delete my data</button></details>`;
  Promise.resolve(sb.rpc('is_admin')).then(({data:ok})=>{const l=me.body.querySelector('.ac-admin');if(l&&ok)l.hidden=false},()=>{});
  const {data}=await sb.from('suggestions').select('kind,title,status,reply,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
  const box=me.body.querySelector('.ac-sugs');if(!box)return;
@@ -69,7 +69,7 @@ me.body.addEventListener('click',async e=>{const b=e.target.closest('.ac-a');if(
  if(a==='badges'){me.close();window.openBadges&&window.openBadges();return}
  if(a==='list'){me.close();window.openMyList&&window.openMyList();return}
  if(a==='del'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Press again to confirm';return}
-  await sb.from('suggestions').delete().eq('user_id',user.id);await sb.from('progress').delete().eq('user_id',user.id);me.close();await sb.auth.signOut()}});
+  await sb.from('suggestions').delete().eq('user_id',user.id);await sb.from('progress').delete().eq('user_id',user.id);await sb.from('quiz_scores').delete().eq('user_id',user.id);await sb.from('belief_votes').delete().eq('user_id',user.id);me.close();await sb.auth.signOut()}});
 /* ---------- suggestions ---------- */
 function openSuggest(caseName,kind){if(!user){drawSignIn('Sign in to send a suggestion and follow its progress.');si.body.insertAdjacentHTML('beforeend',`<p class="ac-fine">Prefer not to sign in? <a href="mailto:ncbalayon@gmail.com?subject=Suggestion%20for%20The%20Cosmic%20Jigsaw">Email your suggestion instead</a>.</p>`);si.open();return}
  const cur=caseName||(window.__cpCur&&!document.getElementById('casepage').hidden&&window.__cpCur()&&window.__cpCur()[0]==='t'?T[window.__cpCur()[1]].n:'');

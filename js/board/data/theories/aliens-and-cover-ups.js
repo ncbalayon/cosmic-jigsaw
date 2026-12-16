@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (35 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (37 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",ci:[[2],[0],[1,2]],src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -245,5 +245,19 @@ T.push(
   claim:"An acorn-shaped alien craft crashed in the woods near Kecksburg, Pennsylvania, and the military took it away in secret.",
   ev:["On 9 December 1965 people in six US states and Canada saw a bright fireball. Some people near Kecksburg said something came down in the woods.", "Astronomer John Balafoutas said it was most likely a meteor burning up as it came steeply through the atmosphere.", "Some writers linked it to a failed Soviet space probe, Kosmos 96, though whether its timing fits the fireball is disputed.", "In 2005 NASA said experts had once examined fragments from the area and found they came from a Soviet satellite, but the original records had been lost in 1987. No piece of an alien craft has ever been shown.", "A bright fireball seen across several states fits a meteor, which often seems to land 'just over the hill' even when it is far away."],
   test:"Look up how many fireballs are reported each year by meteor networks. How far away are they when people think they 'landed nearby'?",
-  note:"Placed on the 'misread' ring: a real fireball, turned into a crash story."}
+  note:"Placed on the 'misread' ring: a real fireball, turned into a crash story."},
+ {n:"Amelia Earhart was captured by Japan, not lost at sea",ci:[[0],[0],[0],[0],[0]],c:3,v:0,w:"Disappeared 2 July 1937, Pacific Ocean",
+  m:[{"t":"svg","k":"earhart","c":"Illustration of a twin-engine 1930s plane over a wide blue Pacific, a tiny island far below, and three dotted paths marked 'sea', 'Nikumaroro' and 'Saipan?'."}],
+  src:[{"t":"Wikipedia: Amelia Earhart","u":"https://en.wikipedia.org/wiki/Amelia_Earhart"}],
+  claim:"Amelia Earhart did not crash into the sea. She was captured by the Japanese military, and the truth was hidden.",
+  ev:["On 2 July 1937 Amelia Earhart and her navigator Fred Noonan disappeared over the Pacific while trying to become the first woman to fly around the world. They were heading for tiny Howland Island.", "Most historians think they ran low on fuel, could not find Howland Island, crashed and sank.", "One theory says they landed on Nikumaroro, then called Gardner Island, but searches have not produced proof.", "Some of Earhart's relatives believe Japan was involved, citing unnamed witnesses such as Japanese troops and people on Saipan. No document, wreckage or remains has confirmed this.", "Because the plane has never been found, her exact fate is still open."],
+  test:"Find Howland Island on a map. How big is it compared with the ocean around it?",
+  note:"Placed on the 'open' ring: the plane was never found, but the capture story has no solid evidence."},
+ {n:"Flight MH370 was hidden on purpose",ci:[[0],[0],[0],[0],[0]],c:3,v:2,w:"Disappeared 8 March 2014",
+  m:[{"t":"svg","k":"mh370","c":"Illustration of a large jet over a dark ocean, a satellite above sending faint 'handshake' arcs, and a piece of wing debris on a beach."}],
+  src:[{"t":"Wikipedia: Malaysia Airlines Flight 370","u":"https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370"}],
+  claim:"Malaysia Airlines Flight 370 was secretly taken or shot down, and governments are hiding where it went.",
+  ev:["On 8 March 2014, Malaysia Airlines Flight 370, a Boeing 777 flying from Kuala Lumpur to Beijing with 239 people on board, disappeared from radar.", "Investigators established that the plane was turned off course by hand, but the reason is still not known.", "Hourly automatic signals to an Inmarsat satellite showed the plane flew for hours far south over the Indian Ocean.", "Pieces of debris washed up in the western Indian Ocean in 2015 and 2016, and many were confirmed to come from Flight 370.", "Huge searches have not found the main wreck. A new search by Ocean Infinity began again in December 2026."],
+  test:"Look at a map of where MH370 debris was found. Compare it with the southern Indian Ocean search area.",
+  note:"Placed on the 'misread' ring: real mysteries about why, but the evidence points to a crash in the Indian Ocean, not a cover-up."}
 );

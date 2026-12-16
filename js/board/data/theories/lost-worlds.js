@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (55 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (56 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",ci:[[0],[1,2],[0]],c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -407,5 +407,12 @@ T.push(
   claim:"Viking warriors went into battle wearing helmets with horns.",
   ev:["There is no evidence that Vikings wore horned helmets in battle.", "Texts and stories from the Viking Age mention helmets often, but never horns.", "The image is modern. It began in the 1800s and was made popular by productions of Richard Wagner's Norse operas, which gave Vikings horned and winged helmets.", "Horned helmets do exist from Scandinavia, such as the Veksø helmets, but they are from the Bronze Age, many centuries before the Vikings."],
   test:"Look up photos of real Viking Age helmets in museums. What shape are they?",
-  note:"Placed on the 'debunked' ring: horns came from costume designers, not Vikings."}
+  note:"Placed on the 'debunked' ring: horns came from costume designers, not Vikings."},
+ {n:"The Amber Room is hidden somewhere in Europe",ci:[[0],[0],[0],[0],[0]],c:8,v:0,w:"Lost during the Second World War",
+  m:[{"t":"svg","k":"amberroom","c":"Illustration of a golden room with amber panels and mirrors, then the same panels packed in wooden crates on a train under a stormy sky."}],
+  src:[{"t":"Wikipedia: Amber Room","u":"https://en.wikipedia.org/wiki/Amber_Room"}],
+  claim:"The famous Amber Room, taken by Nazi Germany, was not destroyed. It is hidden in a secret bunker, mine or shipwreck, waiting to be found.",
+  ev:["The Amber Room was made of carved amber panels in Prussia. In 1716 King Frederick William I gave it to Tsar Peter the Great, and it was later installed in the Catherine Palace near Saint Petersburg.", "During the Second World War, German soldiers took it apart in 36 hours and moved it to Königsberg Castle, where it arrived in October 1941.", "Soviet investigators concluded that it was destroyed between 9 and 11 April 1945, at the end of the Battle of Königsberg, when the castle was burned and shelled.", "Searchers have suggested many hiding places, but none has produced the panels.", "A reconstruction was finished and installed in the Catherine Palace in 2003."],
+  test:"Read about the Battle of Königsberg in April 1945. What would have happened to stored artworks inside the castle?",
+  note:"Placed on the 'open' ring: most evidence says it burned, but no one can prove it for certain."}
 );
