@@ -2,7 +2,7 @@
 Input: a JSON list of cases exported from the site (see README notes in the chat).
 Run: python3 tools/make-share-pages.py meta.json"""
 import json,html,sys,os
-B='https://neilbalayon.github.io/cosmic-jigsaw/'
+B='https://ncbalayon.github.io/cosmic-jigsaw/'
 M=json.load(open(sys.argv[1],encoding='utf-8'))
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 assert len({m['s'] for m in M})==len(M),'two cases share a slug'

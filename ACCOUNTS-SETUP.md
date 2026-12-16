@@ -4,7 +4,7 @@ Sign-in, synced progress and suggestions use **Supabase** (free plan). Until you
 
 You will need: about an hour, and accounts on Supabase, Google Cloud, Meta for Developers, Discord and GitHub. You can set up only some providers and add the rest later.
 
-Your site address: `https://neilbalayon.github.io/cosmic-jigsaw/`
+Your site address: `https://ncbalayon.github.io/cosmic-jigsaw/`
 
 ---
 
@@ -16,8 +16,8 @@ Your site address: `https://neilbalayon.github.io/cosmic-jigsaw/`
    - the **Project URL** (looks like `https://abcdefgh.supabase.co`)
    - the **anon public** key
 4. Open **Authentication → URL Configuration**:
-   - **Site URL**: `https://neilbalayon.github.io/cosmic-jigsaw/`
-   - **Redirect URLs**: add `https://neilbalayon.github.io/cosmic-jigsaw/` (and `http://localhost:8000/` if you test locally)
+   - **Site URL**: `https://ncbalayon.github.io/cosmic-jigsaw/`
+   - **Redirect URLs**: add `https://ncbalayon.github.io/cosmic-jigsaw/` (and `http://localhost:8000/` if you test locally)
 
 Your **callback URL** for every provider below is:
 `https://YOUR-PROJECT-REF.supabase.co/auth/v1/callback`
@@ -26,9 +26,9 @@ Your **callback URL** for every provider below is:
 ## 2. Google
 
 1. Go to https://console.cloud.google.com, create a project (e.g. "Cosmic Jigsaw").
-2. **APIs & Services → OAuth consent screen**: choose **External**, fill in the app name, your email, and the privacy page `https://neilbalayon.github.io/cosmic-jigsaw/privacy.html`. Publish the app.
+2. **APIs & Services → OAuth consent screen**: choose **External**, fill in the app name, your email, and the privacy page `https://ncbalayon.github.io/cosmic-jigsaw/privacy.html`. Publish the app.
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID** → **Web application**.
-   - Authorized JavaScript origins: `https://neilbalayon.github.io`
+   - Authorized JavaScript origins: `https://ncbalayon.github.io`
    - Authorized redirect URIs: your Supabase callback URL
 4. Copy the **Client ID** and **Client secret**.
 5. In Supabase: **Authentication → Providers → Google**, turn it on, paste both, Save.
@@ -37,7 +37,7 @@ Your **callback URL** for every provider below is:
 
 1. Go to https://developers.facebook.com → **My Apps → Create App** → choose the option for Facebook Login / authenticating users.
 2. In the app's **Facebook Login → Settings**, add your Supabase callback URL to **Valid OAuth Redirect URIs**.
-3. In **App settings → Basic**, set the **Privacy Policy URL** and **User data deletion** instructions URL to `https://neilbalayon.github.io/cosmic-jigsaw/privacy.html`. Copy the **App ID** and **App Secret**.
+3. In **App settings → Basic**, set the **Privacy Policy URL** and **User data deletion** instructions URL to `https://ncbalayon.github.io/cosmic-jigsaw/privacy.html`. Copy the **App ID** and **App Secret**.
 4. Switch the app to **Live** mode (otherwise only you can sign in).
 5. In Supabase: **Authentication → Providers → Facebook**, turn it on, paste App ID as Client ID and App Secret as Client Secret, Save.
 
@@ -51,7 +51,7 @@ Your **callback URL** for every provider below is:
 ## 5. GitHub
 
 1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**.
-   - Homepage URL: `https://neilbalayon.github.io/cosmic-jigsaw/`
+   - Homepage URL: `https://ncbalayon.github.io/cosmic-jigsaw/`
    - Authorization callback URL: your Supabase callback URL
 2. Copy the **Client ID**, then **Generate a new client secret**.
 3. In Supabase: **Authentication → Providers → GitHub**, turn it on, paste both, Save.

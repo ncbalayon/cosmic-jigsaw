@@ -96,7 +96,7 @@ const bg=document.getElementById('badgego');if(bg)bg.addEventListener('click',wi
 check(true);
 
 /* ---------- Share card image: title, verdict and illustration as a picture ---------- */
-const SITE='neilbalayon.github.io/cosmic-jigsaw';
+const SITE='ncbalayon.github.io/cosmic-jigsaw';
 function wrap(ctx,text,max){const w=text.split(' '),lines=[];let l='';w.forEach(x=>{const t=l?l+' '+x:x;if(ctx.measureText(t).width>max&&l){lines.push(l);l=x}else l=t});if(l)lines.push(l);return lines}
 function svgImg(svg){return new Promise(res=>{if(!svg){res(null);return}const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 async function makeCard(i){const t=T[i],v=VOF(t),c=CATS[t.c],W=1200,H=630,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');

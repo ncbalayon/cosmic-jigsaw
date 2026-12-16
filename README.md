@@ -2,7 +2,7 @@
 
 An interactive 3D map of the conspiracy theories, myths and legends about the universe, built like a jigsaw puzzle to find how every piece connects. Created by Neil Christian P. Balayon using Claude Cowork.
 
-**Live site:** https://neilbalayon.github.io/cosmic-jigsaw/
+**Live site:** https://ncbalayon.github.io/cosmic-jigsaw/
 
 ## What it is
 
@@ -90,7 +90,7 @@ Then visit http://localhost:8000.
 1. Push this folder to the `cosmic-jigsaw` repository on GitHub.
 2. In the repository, go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. The site goes live at https://neilbalayon.github.io/cosmic-jigsaw/.
+4. The site goes live at https://ncbalayon.github.io/cosmic-jigsaw/.
 
 ## Built with
 

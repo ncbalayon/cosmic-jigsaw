@@ -31,7 +31,7 @@ function drawSignIn(reason){const list=(C.providers||[]).filter(p=>PROV[p]);
  <div class="ac-provs">${list.map(p=>`<button type="button" class="ac-prov" data-p="${p}" style="background:${PROV[p][1]};color:${PROV[p][2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${PROV[p][3]}</svg>Continue with ${PROV[p][0]}</button>`).join('')}</div>
  <p class="ac-fine">We only store your name, picture and email from that account, your progress on this site, and suggestions you send. You can delete your saved data at any time from the account menu. The site still works fully without signing in.</p>`}
 si.body.addEventListener('click',async e=>{const b=e.target.closest('.ac-prov');if(!b||!sb)return;
- if(location.protocol==='file:'){alertIn(si.body,'Sign-in only works on the live site (https://neilbalayon.github.io/cosmic-jigsaw/) or a local web server, not when index.html is opened as a file.');return}b.disabled=true;b.classList.add('busy');
+ if(location.protocol==='file:'){alertIn(si.body,'Sign-in only works on the live site (https://ncbalayon.github.io/cosmic-jigsaw/) or a local web server, not when index.html is opened as a file.');return}b.disabled=true;b.classList.add('busy');
  try{sessionStorage.setItem('cj-after-signin',location.hash||'')}catch(x){}
  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:location.origin+location.pathname}});
  if(error){b.disabled=false;b.classList.remove('busy');alertIn(si.body,'Could not start sign-in: '+error.message)}});

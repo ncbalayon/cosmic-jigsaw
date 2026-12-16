@@ -60,7 +60,7 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&
 const darken=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#333';const n=parseInt(m[1],16);const f=x=>Math.round(x*.62).toString(16).padStart(2,'0');return '#'+f(n>>16)+f((n>>8)&255)+f(n&255)};
 const by=CATS.map((c,i)=>({c,i,list:T.filter(t=>t.c===i).sort((a,b)=>a.n.localeCompare(b.n))})).filter(g=>g.list.length);
 const date=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
-let h=`<section class="cover"><h1>THE COSMIC JIGSAW</h1><p>Theories, myths and legends of the universe, mapped against the evidence</p><p>by Neil Christian P. Balayon</p><p class="stats">${T.length} cases · ${CATS.length} themes · printed ${esc(date)}</p><p style="font-size:10pt;color:#777;margin-top:30px">neilbalayon.github.io/cosmic-jigsaw</p></section>`;
+let h=`<section class="cover"><h1>THE COSMIC JIGSAW</h1><p>Theories, myths and legends of the universe, mapped against the evidence</p><p>by Neil Christian P. Balayon</p><p class="stats">${T.length} cases · ${CATS.length} themes · printed ${esc(date)}</p><p style="font-size:10pt;color:#777;margin-top:30px">ncbalayon.github.io/cosmic-jigsaw</p></section>`;
 h+=`<section class="toc"><h2>Contents</h2>${by.map(g=>`<p class="th">${esc(g.c.n)}</p><ol>${g.list.map(t=>`<li><a href="#${slug(t.n)}">${esc(t.n)}</a></li>`).join('')}</ol>`).join('')}</section>`;
 for(const g of by){h+=`<h2 class="part">${esc(g.c.n)}</h2>${g.c.d?`<p class="part-d">${esc(g.c.d)}</p>`:''}`;
  for(const t of g.list){const v=VOF(t),m=(t.m||[]).find(x=>x.t==='svg'),art=m&&ART[m.k]?ART[m.k]:'';

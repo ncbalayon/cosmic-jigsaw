@@ -21,7 +21,7 @@ Deno.serve(async (req: Request) => {
 <p style="font-family:sans-serif"><b>Type:</b> ${esc(LABEL[String(r.kind)] || r.kind)}<br><b>From:</b> ${esc(r.display_name)}${r.email ? " (" + esc(r.email) + ")" : ""}<br>
 ${r.case_name ? "<b>Case:</b> " + esc(r.case_name) + "<br>" : ""}<b>Title:</b> ${esc(r.title)}</p>
 <p style="font-family:sans-serif;white-space:pre-wrap">${esc(r.body)}</p>
-<p style="font-family:sans-serif"><a href="https://neilbalayon.github.io/cosmic-jigsaw/admin.html">Open the inbox</a></p>`;
+<p style="font-family:sans-serif"><a href="https://ncbalayon.github.io/cosmic-jigsaw/admin.html">Open the inbox</a></p>`;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
