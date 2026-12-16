@@ -26,13 +26,29 @@ async function setRead(ids,val){if(!ids.length)return;if(noReadCol){draw();retur
  if(error){prev.forEach(([id,v])=>{const r=rows.find(x=>x.id===id);if(r)r.is_read=v});if(/is_read/.test(error.message))noReadCol=true;draw();if(!noReadCol)alert('Could not update: '+error.message)}}
 function filtered(){const q=view.q.toLowerCase();let r=rows.filter(s=>(!view.unread||!s.is_read)&&(view.status==='all'||s.status===view.status)&&(!view.kind||s.kind===view.kind)&&(!q||[s.title,s.body,s.display_name,s.email,s.case_name,s.reply].join(' ').toLowerCase().includes(q)));
  if(view.sort==='old')r=r.slice().reverse();return r}
-function draw(){const count=st=>rows.filter(s=>st==='all'||s.status===st).length,list=filtered();
+let pollRows=null,pollSort='votes',pollQ='';
+async function drawPolls(){
+ if(pollRows===null){app.innerHTML='<p class="state">Loading poll results…</p>';const {data,error}=await sb.rpc('belief_ranking');
+  if(error){app.innerHTML=`<div class="head"><h1>Poll results</h1><div class="head-acts"><button type="button" class="ghost" id="back">← Suggestions</button></div></div><p class="warn">Could not load votes: ${esc(error.message)}. Run <code>supabase/beliefs.sql</code> once in the Supabase SQL Editor.</p>`;app.querySelector('#back').onclick=()=>{view.polls=false;draw()};return}
+  pollRows=(data||[]).map(r=>({...r,p:r.total?Math.round(r.yes*100/r.total):0}))}
+ let r=pollRows.filter(x=>!pollQ||x.case_name.toLowerCase().includes(pollQ.toLowerCase()));
+ r=r.slice().sort(pollSort==='most'?(a,b)=>b.p-a.p||b.total-a.total:pollSort==='least'?(a,b)=>a.p-b.p||b.total-a.total:pollSort==='name'?(a,b)=>a.case_name.localeCompare(b.case_name):(a,b)=>b.total-a.total);
+ const votes=pollRows.reduce((s,x)=>s+x.total,0);
+ app.innerHTML=`<div class="head"><h1>Poll results <span class="unread-n">${votes} votes on ${pollRows.length} cases</span></h1><div class="head-acts"><button type="button" class="ghost" id="back">← Suggestions</button><button type="button" class="ghost" id="prefresh">↻ Refresh</button></div></div>
+ <p class="sub">Answers to "Did you believe this?" asked before readers see the evidence. Each signed-in reader has one vote per case.</p>
+ <div class="tools"><input id="pq" type="search" placeholder="Search cases" value="${esc(pollQ)}"><select id="psort">${[['votes','Most votes'],['most','Most believed'],['least','Least believed'],['name','A to Z']].map(([k,l])=>`<option value="${k}"${pollSort===k?' selected':''}>${l}</option>`).join('')}</select></div>
+ ${r.length?`<table class="polls"><thead><tr><th>Case</th><th>Believed</th><th>Yes</th><th>No</th><th>Total</th></tr></thead><tbody>${r.map(x=>`<tr><td><a href="./#view/${slug(x.case_name)}" target="_blank" rel="noopener">${esc(x.case_name)}</a></td><td><span class="pbar"><span style="width:${x.p}%"></span></span> ${x.p}%</td><td>${x.yes}</td><td>${x.no}</td><td>${x.total}</td></tr>`).join('')}</tbody></table>`:`<p class="empty">${pollRows.length?'No case matches your search.':'No votes yet. They will appear here when readers answer the poll on case pages.'}</p>`}`;
+ app.querySelector('#back').onclick=()=>{view.polls=false;draw()};
+ app.querySelector('#prefresh').onclick=()=>{pollRows=null;drawPolls()};
+ app.querySelector('#psort').onchange=e=>{pollSort=e.target.value;drawPolls()};
+ const q=app.querySelector('#pq');q.oninput=()=>{pollQ=q.value;const p=q.selectionStart;drawPolls();const n=app.querySelector('#pq');n.focus();n.setSelectionRange(p,p)}}
+function draw(){if(view.polls){drawPolls();return}const count=st=>rows.filter(s=>st==='all'||s.status===st).length,list=filtered();
  const unread=rows.filter(s=>!s.is_read).length;
- app.innerHTML=`<div class="head"><h1>Suggestions${unread?` <span class="unread-n">${unread} unread</span>`:''}</h1><div class="head-acts"><button type="button" class="ghost" id="allread"${list.some(s=>!s.is_read)?'':' disabled'}>✓ Mark all as read</button><button type="button" class="ghost" id="refresh">↻ Refresh</button></div></div>${noReadCol?'<p class="warn">To use read and unread, run <code>supabase/read.sql</code> once in the Supabase SQL Editor.</p>':''}
+ app.innerHTML=`<div class="head"><h1>Suggestions${unread?` <span class="unread-n">${unread} unread</span>`:''}</h1><div class="head-acts"><button type="button" class="ghost" id="allread"${list.some(s=>!s.is_read)?'':' disabled'}>✓ Mark all as read</button><button type="button" class="ghost" id="refresh">↻ Refresh</button><button type="button" class="ghost" id="polls">Poll results</button></div></div>${noReadCol?'<p class="warn">To use read and unread, run <code>supabase/read.sql</code> once in the Supabase SQL Editor.</p>':''}
  <nav class="tabs" role="tablist">${[...STATUSES,['all','All']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${view.status===k}" data-s="${k}" class="tab st-${k}">${l}<span>${count(k)}</span></button>`).join('')}</nav>
  <div class="tools"><input id="q" type="search" placeholder="Search title, text, name or case" value="${esc(view.q)}"><select id="kind"><option value="">All types</option>${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${view.kind===k?' selected':''}>${l}</option>`).join('')}</select><select id="sort"><option value="new">Newest first</option><option value="old"${view.sort==='old'?' selected':''}>Oldest first</option></select><label class="only"><input type="checkbox" id="unread"${view.unread?' checked':''}> Unread only</label></div>
  <div class="list">${list.length?list.map(card).join(''):`<p class="empty">${rows.length?'Nothing here. Try another tab or search.':'No suggestions yet. They will appear here when visitors send them.'}</p>`}</div>`;
- app.querySelector('#refresh').onclick=load;app.querySelector('#unread').onchange=e=>{view.unread=e.target.checked;draw()};
+ app.querySelector('#refresh').onclick=load;app.querySelector('#polls').onclick=()=>{view.polls=true;drawPolls()};app.querySelector('#unread').onchange=e=>{view.unread=e.target.checked;draw()};
  app.querySelector('#allread').onclick=()=>setRead(list.filter(s=>!s.is_read).map(s=>s.id),true);
  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view.status=b.dataset.s;open=null;draw()});
  const q=app.querySelector('#q');q.oninput=()=>{view.q=q.value;const p=q.selectionStart;draw();const n=app.querySelector('#q');n.focus();n.setSelectionRange(p,p)};

@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (29 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (30 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",ci:[[0],[0],[0]],c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -203,5 +203,12 @@ T.push(
   claim:"The record floods in Dubai and the United Arab Emirates in April 2024 were caused by cloud seeding flights, not by natural weather.",
   ev:["On 16 April 2024 a powerful storm hit the UAE and Oman. Al Ain recorded about 254 mm of rain in 24 hours, the most since records began in 1949, and Dubai's airport and roads flooded.", "Posts online quickly blamed cloud seeding, which the UAE uses to increase rainfall. The National Center of Meteorology said it did not carry out seeding during the storm, though reports differed about flights in the days before.", "Cloud seeding can only nudge clouds that already exist into giving a little more rain. It cannot create or steer a storm system hundreds of kilometres wide.", "The same storm brought heavy rain and flooding to Oman and other countries where no seeding was reported, and forecasters had warned of it days in advance.", "A rapid study by World Weather Attribution found that very heavy rain events like this in the region have become about 10 to 40% heavier, and pointed to global warming rather than cloud seeding."],
   test:"Find out how much rain falls in Dubai in an average year, then compare it with the April 2024 storm.",
-  note:"Placed on the 'debunked' ring: the storm was forecast, regional and far too big to be made by seeding."}
+  note:"Placed on the 'debunked' ring: the storm was forecast, regional and far too big to be made by seeding."},
+ {n:"The Georgia Guidestones were a secret depopulation plan",ci:[[0],[0],[0],[0],[0]],c:7,v:2,w:"Granite monument in Georgia, USA, 1980 to 2022",
+  m:[{"t":"svg","k":"guidestones","c":"Illustration of four tall granite slabs arranged in a cross with a capstone on top, standing in a field, with one slab broken after an explosion."}],
+  src:[{"t":"Wikipedia: Georgia Guidestones","u":"https://en.wikipedia.org/wiki/Georgia_Guidestones"}],
+  claim:"The Georgia Guidestones revealed a secret elite plan to cut the world's population down to 500 million.",
+  ev:["The Georgia Guidestones were a granite monument in Elbert County, Georgia, about 5.9 metres tall, built in 1980 and sometimes called an 'American Stonehenge'.", "A person using the made-up name 'R. C. Christian' paid for them. The stones carried ten guidelines in several languages, the first being to keep humanity under 500,000,000.", "Their creators said they feared a coming disaster and wanted the stones to guide survivors. The text is advice carved in stone, not a plan with any power behind it.", "Because of the population line, the monument became a target of conspiracy claims, and was vandalised many times.", "On 6 July 2022 an explosion damaged the monument, and it was then taken down for safety."],
+  test:"Read the ten guidelines in full. Which ones are about population, and which about other topics? Who could carry any of them out?",
+  note:"Placed on the 'misread' ring: a real and odd monument, but no evidence that it was a secret plan."}
 );

@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (32 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (35 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",ci:[[2],[0],[1,2]],src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -224,5 +224,26 @@ T.push(
   claim:"Elvis Presley did not die in 1977. He faked his death to escape fame and has been living in secret.",
   ev:["Elvis Presley died at Graceland, his home in Memphis, Tennessee, on 16 August 1977. He was 42.", "Thousands of fans came to Graceland to see his open casket before the funeral.", "Believers point to the spelling 'Aaron' on his grave, although his birth certificate says 'Aron'. Elvis himself had been planning to change to the biblical spelling.", "Reported sightings in shops and diners have never produced a confirmed photo, fingerprint or DNA match.", "Elvis was born in January 1935, so he would be over 90 years old today."],
   test:"Pick a famous 'sighting' story and check what evidence was offered. Was there anything that could be tested?",
-  note:"Placed on the 'debunked' ring: his death was public and documented, and no sighting has ever held up."}
+  note:"Placed on the 'debunked' ring: his death was public and documented, and no sighting has ever held up."},
+ {n:"D.B. Cooper survived his jump and got away",ci:[[0],[0],[0],[0],[0]],c:3,v:0,w:"Hijacking on 24 November 1971, USA",
+  m:[{"t":"svg","k":"dbcooper","c":"Illustration of a 1970s jet at night over dark forests and a river, a parachute drifting down in the rain, and a few banknotes on a sandy riverbank."}],
+  src:[{"t":"Wikipedia: D. B. Cooper","u":"https://en.wikipedia.org/wiki/D._B._Cooper"}],
+  claim:"The hijacker known as D.B. Cooper parachuted from a plane with the ransom money, survived and lived the rest of his life in secret.",
+  ev:["On 24 November 1971 a man hijacked a Northwest Orient flight, collected a $200,000 ransom and parachuted from the plane at night over south-west Washington state.", "He jumped in rain and darkness over forest, in a business suit, which many investigators think he was unlikely to survive.", "In 1980 an eight-year-old boy found three packets of the ransom money, about $6,000, buried in the sand on the bank of the Columbia River.", "The FBI investigated for 45 years without naming him, and suspended its active investigation in 2016.", "No body, parachute or remaining money has been found, so whether he lived or died is still unknown."],
+  test:"Look at a map of the flight path and the place where the money was found. What different ways might the money have reached the river?",
+  note:"Placed on the 'open' ring: the case is unsolved, and the evidence fits more than one ending."},
+ {n:"The Marfa lights are a mystery no one can explain",ci:[[0],[0],[0],[0],[0]],c:3,v:2,w:"Texas, USA; reported since at least the 1950s",
+  m:[{"t":"svg","k":"marfa","c":"Illustration of a desert plain at night under stars with a viewing platform, distant glowing orbs on the horizon, and a faint road with headlights."}],
+  src:[{"t":"Wikipedia: Marfa lights","u":"https://en.wikipedia.org/wiki/Marfa_lights"}],
+  claim:"Strange glowing lights near Marfa, Texas, are unexplained, perhaps ghosts, aliens or an unknown natural force.",
+  ev:["Visitors watch for the Marfa lights from a viewing area east of Marfa, looking towards the Chinati Mountains, and sometimes see glowing spots on the horizon.", "In May 2004 a group of physics students from the University of Texas at Dallas spent four days recording the lights with cameras, traffic counters and chase cars.", "They found that the lights they recorded matched the headlights of cars on US Highway 67, seen from far away.", "The area often has large temperature differences between day and night, which can create mirages that bend and shimmer distant lights.", "Some sightings may have other causes, but no case needs anything beyond light and air."],
+  test:"Watch a distant road at night from a hill. Notice how far-away headlights seem to hover, split and change colour.",
+  note:"Placed on the 'misread' ring: real lights, mostly car headlights and mirages."},
+ {n:"A UFO crashed at Kecksburg in 1965",ci:[[0],[0],[0,1],[0],[0]],c:3,v:2,w:"Pennsylvania, USA, 9 December 1965",
+  m:[{"t":"svg","k":"kecksburg","c":"Illustration of a bright fireball crossing a winter night sky over hills and a small town, with a question mark over the woods where it seemed to land."}],
+  src:[{"t":"Wikipedia: Kecksburg UFO incident","u":"https://en.wikipedia.org/wiki/Kecksburg_UFO_incident"},{"t":"Wikipedia: Kosmos 96","u":"https://en.wikipedia.org/wiki/Kosmos_96"}],
+  claim:"An acorn-shaped alien craft crashed in the woods near Kecksburg, Pennsylvania, and the military took it away in secret.",
+  ev:["On 9 December 1965 people in six US states and Canada saw a bright fireball. Some people near Kecksburg said something came down in the woods.", "Astronomer John Balafoutas said it was most likely a meteor burning up as it came steeply through the atmosphere.", "Some writers linked it to a failed Soviet space probe, Kosmos 96, though whether its timing fits the fireball is disputed.", "In 2005 NASA said experts had once examined fragments from the area and found they came from a Soviet satellite, but the original records had been lost in 1987. No piece of an alien craft has ever been shown.", "A bright fireball seen across several states fits a meteor, which often seems to land 'just over the hill' even when it is far away."],
+  test:"Look up how many fireballs are reported each year by meteor networks. How far away are they when people think they 'landed nearby'?",
+  note:"Placed on the 'misread' ring: a real fireball, turned into a crash story."}
 );

@@ -63,3 +63,12 @@ code{background:#15152a;border-radius:4px;padding:1px 5px}
 @media(max-width:600px){.rd span{display:none}.card .sum{padding-right:52px}}
 .tools .only input{flex:none;min-width:0;padding:0;border:0;background:none}
 .dot{margin-left:-10px}
+.sub{color:var(--dim);margin:-6px 0 14px;font-size:.92rem}
+table.polls{width:100%;border-collapse:collapse;font-size:.92rem}
+table.polls th,table.polls td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.polls th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+table.polls td:nth-child(n+3),table.polls th:nth-child(n+3){text-align:right;width:60px}
+table.polls a{color:var(--ink)}
+.pbar{display:inline-block;width:90px;height:8px;border-radius:999px;background:#2fd6c355;overflow:hidden;vertical-align:middle;margin-right:6px}
+.pbar span{display:block;height:100%;background:#ffcf6b}
+@media(max-width:600px){table.polls td:nth-child(3),table.polls th:nth-child(3),table.polls td:nth-child(4),table.polls th:nth-child(4){display:none}.pbar{width:50px}}

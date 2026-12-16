@@ -37,3 +37,19 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.belief_counts(text) from public;
 grant execute on function public.belief_counts(text) to anon, authenticated;
+
+-- totals for every case that has votes, used by the "Most believed" page and the admin poll results
+create or replace function public.belief_ranking()
+returns table(case_name text, yes integer, no integer, total integer)
+language sql stable security definer set search_path = '' as $$
+  select v.case_name,
+         count(*) filter (where v.vote)::int,
+         count(*) filter (where not v.vote)::int,
+         count(*)::int
+  from public.belief_votes v
+  group by v.case_name
+  order by count(*) desc
+  limit 500;
+$$;
+revoke all on function public.belief_ranking() from public;
+grant execute on function public.belief_ranking() to anon, authenticated;

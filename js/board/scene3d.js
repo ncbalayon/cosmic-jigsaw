@@ -134,7 +134,9 @@ document.getElementById('gSize').onchange=e=>sizeNodes(e.target.checked);sizeNod
 document.getElementById('gLabels').onchange=e=>{allLabels=e.target.checked};
 document.getElementById('gBright').oninput=e=>{bright=e.target.value/100;refresh()};
 const spinBox=document.getElementById('spin');spinBox.onchange=e=>{spin=e.target.checked};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){spin=false;spinBox.checked=false}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const CALM=()=>RM.matches||document.documentElement.classList.contains('calm');
+if(CALM()){spin=false;spinBox.checked=false}
+window.__setCalm=on=>{if(on){spin=false;spinBox.checked=false}};
 
 /* pointer */
 const ptrs=new Map();let pinch0=0,moved=0;const ray=new E.Raycaster(),ndc=new E.Vector2();
@@ -169,7 +171,7 @@ function frame(){requestAnimationFrame(frame);
  NM.forEach(x=>{x.m.rotation.y+=.004;x.g.children[1].rotation.y-=.0025});
  if(spin&&!ptrs.size&&sel<0&&selN<0)th+=.0002;
  const goal=focus&&focus.c?wp.copy(focus.c).applyMatrix4(world.matrixWorld):zero;
- tgt.lerp(goal,.07);dist+=(want.dist-dist)*.06;place();ren.render(scene,cam);
+ {const k=CALM()?1:.07,kd=CALM()?1:.06;tgt.lerp(goal,k);dist+=(want.dist-dist)*kd;}place();ren.render(scene,cam);
  placeLabels();if(!frame.b){frame.b=1;setTimeout(()=>window.__booted&&window.__booted(),250)}}
 
 const prio=T.map((t,i)=>i).sort((a,b)=>ncount(T[b].n)-ncount(T[a].n));const rank=[];prio.forEach((i,k)=>rank[i]=k);

@@ -1,4 +1,4 @@
-/* Theme: Spirits and the unseen (48 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Spirits and the unseen (52 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ghosts and spirits",ci:[[0],[0],[1],[2],[0]],c:6,v:2,w:"In every culture; ghost hunting TV since the 2000s",
   m:[{"t":"svg","k":"ghost","c":"Illustration: a 'presence' in a room, next to what researchers measured in some hauntings: a fan putting out sound too low to hear."}],
@@ -353,5 +353,33 @@ T.push(
   claim:"Looking straight at the Sun at sunrise or sunset charges the body with energy, heals illness and can even replace food.",
   ev:["Sungazing means looking directly at the Sun, often at dawn or dusk. It has been promoted as a health or spiritual practice since at least the early 1900s, when the discredited Bates method included 'sunning'.", "Light from the Sun can burn the retina, the light-sensing layer at the back of the eye. This injury is called solar or photic retinopathy.", "The retina has no pain receptors, so damage can happen without any feeling of pain. Blurred or missing patches in the centre of vision can appear later and may be permanent.", "Eye doctors see more cases of solar retinopathy after solar eclipses, when people look at the Sun without proper filters.", "There is no scientific evidence that looking at the Sun gives the body energy or can replace food."],
   test:"Look up how eclipse glasses are tested and rated. Why do they need to block so much more light than sunglasses?",
-  note:"Placed on the 'debunked' ring: no benefit has been shown, and the risk to the eyes is real and lasting."}
+  note:"Placed on the 'debunked' ring: no benefit has been shown, and the risk to the eyes is real and lasting."},
+ {n:"The banshee's wail foretells a death",ci:[[0],[0],[0]],c:6,v:1,w:"Irish folklore, recorded for centuries",
+  m:[{"t":"svg","k":"banshee","c":"Illustration of a misty Irish hillside at night with a stone cottage, an old burial mound, and a pale cloaked woman combing long hair by the moonlight."}],
+  src:[{"t":"Wikipedia: Banshee","u":"https://en.wikipedia.org/wiki/Banshee"}],
+  claim:"A female spirit, the banshee, screams or wails at night to warn that someone in a family is about to die.",
+  ev:["In Irish folklore the banshee, from bean sí, 'woman of the fairy mound', is a female spirit who announces a death in a family by wailing or keening.", "Keening was a real tradition of crying and lamenting for the dead at Irish funerals, which helps explain the banshee's voice.", "Whether a spirit is linked to a death cannot be tested. Stories are remembered when a death follows, and forgotten when it does not."],
+  test:"Listen to recordings of a fox's scream at night. Ask yourself how it might sound to someone who already feared bad news.",
+  note:"Placed on the 'untestable' ring: a living folk tradition that cannot be checked by experiment."},
+ {n:"Sharks don't get cancer, so shark cartilage cures it",ci:[[0],[0],[1]],c:6,v:3,w:"Popularised by a 1992 book",
+  m:[{"t":"svg","k":"sharkcancer","c":"Illustration of a great white shark swimming over a reef, with a capsule bottle labelled 'shark cartilage' and a red cross mark over it."}],
+  src:[{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"},{"t":"Wikipedia: Shark cartilage","u":"https://en.wikipedia.org/wiki/Shark_cartilage"}],
+  claim:"Sharks never get cancer, so pills made from shark cartilage can prevent or cure cancer in people.",
+  ev:["Sharks can get cancer. Tumours, including cancers, have been reported in many kinds of shark.", "The myth was spread by a 1992 book titled Sharks Don't Get Cancer, which was used to sell shark cartilage supplements.", "Studies of shark cartilage as a cancer treatment have not shown that it works."],
+  test:"Search a medical database or a cancer charity's site for shark cartilage. What do clinical trials say?",
+  note:"Placed on the 'debunked' ring: sharks get cancer, and the supplements do not help."},
+ {n:"Cracking your knuckles causes arthritis",ci:[[0],[1,0],[0]],c:6,v:3,w:"Common warning",
+  m:[{"t":"svg","k":"knuckles","c":"Illustration of two hands side by side, one labelled 'cracked daily for 60 years' and one 'never cracked', both healthy, with a small bubble diagram in a joint."}],
+  src:[{"t":"Wikipedia: Joint cracking","u":"https://en.wikipedia.org/wiki/Cracking_joints"},{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"}],
+  claim:"Cracking your knuckles damages the joints and causes arthritis later in life.",
+  ev:["The cracking sound comes from the joint: when it is stretched, gas forms or collapses in the fluid inside, making a pop.", "Studies have not found that knuckle cracking causes osteoarthritis.", "Doctor Donald Unger cracked the knuckles of his left hand every day for more than 50 years, but not his right. Neither hand developed arthritis, and he won an Ig Nobel Prize for the study."],
+  test:"Ask older relatives who crack their knuckles whether they have arthritis in their hands, and who does not crack them. Remember that a few people are not a study.",
+  note:"Placed on the 'debunked' ring: no link to arthritis has been found."},
+ {n:"Hair and nails keep growing after death",ci:[[0],[0],[0]],c:6,v:3,w:"Old belief, still common",
+  m:[{"t":"svg","k":"nailsdeath","c":"Illustration of a hand diagram in two stages, showing the skin drawing back from a fingernail so the nail looks longer, with arrows pointing at the shrinking skin."}],
+  src:[{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"}],
+  claim:"After a person dies, their hair and fingernails keep growing for days.",
+  ev:["Hair and nails do not keep growing after death. Growing needs living cells, energy and a blood supply, which stop.", "After death the skin dries and pulls back from the bases of hairs and nails.", "This shrinking makes hair and nails look longer, even though they have not grown at all."],
+  test:"Look at your fingernail and notice the skin around its base. Imagine that skin shrinking back by a millimetre.",
+  note:"Placed on the 'debunked' ring: they only seem to grow."}
 );

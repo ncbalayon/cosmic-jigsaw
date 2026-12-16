@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (53 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (55 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",ci:[[0],[1,2],[0]],c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -393,5 +393,19 @@ T.push(
   claim:"Ancient iron pipes found in the rocks of Mount Baigong in western China are the remains of an alien base built thousands of years ago.",
   ev:["Near Mount Baigong, about 40 km from the city of Delingha in Qinghai province, pipe-like tubes stick out of rock around caves and near a salt lake.", "Because the tubes look rusty and the area had no known ancient towns, stories from the late 1990s claimed they were iron pipes left by visitors from space.", "A reported analysis found about 30% iron oxide with large amounts of silica and calcium oxide. That is what you would expect from iron-stained rock, not from manufactured metal.", "Later researchers reported plant material and tree-ring-like patterns inside the tubes, and concluded they are fossil casts of tree roots, carried there by an ancient lake and later hardened with iron minerals.", "Calling something unexplained does not make it alien. Natural explanations were found once people looked closely."],
   test:"Look up how tree roots can become fossil casts in sandstone. Compare photos with pictures of the Baigong pipes.",
-  note:"Placed on the 'misread' ring: an odd natural formation given an alien story."}
+  note:"Placed on the 'misread' ring: an odd natural formation given an alien story."},
+ {n:"Oak Island hides a buried treasure",ci:[[0],[0],[0],[0],[0]],c:8,v:2,w:"Searched since 1795; Nova Scotia, Canada",
+  m:[{"t":"svg","k":"oakisland","c":"Illustration of a small wooded island with a deep shaft lined with wooden platforms, water flooding in from cave-like holes in pale rock below."}],
+  src:[{"t":"Wikipedia: Oak Island mystery","u":"https://en.wikipedia.org/wiki/Oak_Island_mystery"}],
+  claim:"A great treasure, perhaps pirate gold or lost holy relics, lies at the bottom of the 'Money Pit' on Oak Island, protected by booby-trapped flood tunnels.",
+  ev:["Treasure hunters have been digging on Oak Island, Nova Scotia, since the 1790s, after young men reported finding a filled-in pit.", "More than two centuries of digging, drilling and diving have found no treasure, only scraps of wood, metal and other bits that are hard to date or explain.", "Six people have died in accidents during the searches, the first in 1861 when a pump boiler exploded.", "The island sits on rock with water-filled cavities that dissolve easily, forming natural voids. These can explain why the pit keeps flooding, without any secret tunnels.", "Drains once thought to feed the 'booby trap' are now thought to be the remains of an old salt works, with no link to the pit's flooding."],
+  test:"Look up how sinkholes form in limestone and gypsum areas. Compare the pictures with descriptions of the Money Pit.",
+  note:"Placed on the 'misread' ring: real holes and real flooding, explained by geology rather than a treasure vault."},
+ {n:"Vikings wore horned helmets",ci:[[0,1],[0],[0],[0]],c:8,v:3,w:"Popular image since the 1800s",
+  m:[{"t":"svg","k":"vikinghelm","c":"Illustration of a Viking ship on a grey sea, with a plain round iron helmet shown large in front and a horned opera costume helmet crossed out beside it."}],
+  src:[{"t":"Wikipedia: Horned helmet","u":"https://en.wikipedia.org/wiki/Horned_helmet"},{"t":"Wikipedia: Vikings","u":"https://en.wikipedia.org/wiki/Vikings"}],
+  claim:"Viking warriors went into battle wearing helmets with horns.",
+  ev:["There is no evidence that Vikings wore horned helmets in battle.", "Texts and stories from the Viking Age mention helmets often, but never horns.", "The image is modern. It began in the 1800s and was made popular by productions of Richard Wagner's Norse operas, which gave Vikings horned and winged helmets.", "Horned helmets do exist from Scandinavia, such as the Veksø helmets, but they are from the Bronze Age, many centuries before the Vikings."],
+  test:"Look up photos of real Viking Age helmets in museums. What shape are they?",
+  note:"Placed on the 'debunked' ring: horns came from costume designers, not Vikings."}
 );

@@ -368,3 +368,23 @@ html.light body[data-view="about"],html.light body[data-view="cases"]{background
 html.light body[data-view="about"] .band,html.light body[data-view="cases"] .band{background:#07070d}
 html.light body[data-view="about"] .iris,html.light body[data-view="cases"] .iris{opacity:0}
 @media(max-width:400px){.th-nav{display:none}}
+
+/* ---------- batch 4: most believed, read aloud, calm motion ---------- */
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#calmgo[aria-pressed="true"],#belgo:hover{border-color:#2fd6c3}
+#calmgo[aria-pressed="true"]{background:#2fd6c31f;color:#bff5ee}
+.cp-read{color:#bff5ee!important;border-color:#2fd6c366!important}
+.cp-read[aria-pressed="true"]{background:#2fd6c3!important;color:#07201d!important}
+.bl-intro{margin:0 0 12px;color:var(--dim);font-size:14px;line-height:1.5}.bl-intro b{color:var(--ink)}
+.bl-note{color:var(--dim);font-size:14px;line-height:1.5}
+.bl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bl-tabs button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 12px var(--mono, monospace);cursor:pointer}
+.bl-tabs button[aria-pressed="true"]{background:#ffcf6b;color:#1a1408;border-color:#ffcf6b}
+.bl-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bl-list li{counter-increment:bl;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.bl-case{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer;font:600 15px/1.3 inherit}
+.bl-case:hover .bl-n{text-decoration:underline}
+.bl-ring{flex:none;font:600 11px var(--mono, monospace);text-transform:uppercase;letter-spacing:.06em}
+.bl-bar{height:8px;border-radius:999px;background:#2fd6c355;overflow:hidden;margin-top:8px}
+.bl-bar span{display:block;height:100%;background:#ffcf6b}
+.bl-meta{margin-top:4px;font-size:12.5px;color:var(--dim)}.bl-meta b{color:var(--ink)}

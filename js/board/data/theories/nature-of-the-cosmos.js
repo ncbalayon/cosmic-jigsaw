@@ -1,4 +1,4 @@
-/* Theme: Nature of the cosmos (36 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (39 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"JWST disproved the Big Bang",ci:[[0],[0],[0]],src:[{"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
@@ -249,5 +249,26 @@ T.push(
   claim:"Once a place has been struck by lightning, it is safe, because lightning never hits the same spot twice.",
   ev:["Lightning often strikes the same place again and again, especially tall, pointed and isolated objects.", "The Empire State Building in New York is struck about 25 times a year.", "A single flash is often made of several strokes travelling down the same path in less than a second, so even one 'strike' can hit a spot more than once.", "US park ranger Roy Sullivan was struck by lightning seven times between 1942 and 1977, and survived each time.", "Being hit before does not protect a place or a person. When thunder roars, go indoors."],
   test:"Watch a slow-motion video of lightning. Count how many times the same channel flashes in one strike.",
-  note:"Placed on the 'debunked' ring: tall places are hit over and over."}
+  note:"Placed on the 'debunked' ring: tall places are hit over and over."},
+ {n:"Toilets flush the other way in the southern hemisphere",ci:[[0],[0,1],[1],[0]],c:4,v:3,w:"A popular travel 'fact'",
+  m:[{"t":"svg","k":"coriolis","c":"Illustration of the Earth with arrows showing the Coriolis effect on large storms, beside a small sink drain with water swirling, labelled 'too small to matter'."}],
+  src:[{"t":"Wikipedia: Coriolis force","u":"https://en.wikipedia.org/wiki/Coriolis_force"},{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"}],
+  claim:"Because of the Earth's spin, water drains clockwise in one hemisphere and anticlockwise in the other.",
+  ev:["The Coriolis effect is real. It makes large weather systems such as hurricanes spin in opposite directions in the two hemispheres.", "At the scale of a sink, bath or toilet the Coriolis force is far too weak to decide the direction of the swirl.", "The direction depends on the shape of the basin, the way the water was poured in and any small motion already in the water.", "Toilets swirl the way their water jets point, which is set by the design, not the hemisphere."],
+  test:"Fill a sink, stir it gently one way, let it settle a little and pull the plug. Then try stirring the other way.",
+  note:"Placed on the 'debunked' ring: the effect is real for storms, not for sinks."},
+ {n:"Old window glass is thicker at the bottom because glass flows",ci:[[0,1],[1,0],[0],[0]],c:4,v:3,w:"A popular science 'fact'",
+  m:[{"t":"svg","k":"oldglass","c":"Illustration of an old church window with uneven panes, one pane installed thick side up, and a spinning disc of molten glass showing how uneven sheets were made."}],
+  src:[{"t":"Wikipedia: Glass","u":"https://en.wikipedia.org/wiki/Glass"},{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"}],
+  claim:"Glass is really a very slow liquid, which is why old windows are thicker at the bottom: the glass has flowed down over centuries.",
+  ev:["At room temperature glass is a solid. It only starts to flow at temperatures hundreds of degrees higher.", "Old window glass was uneven because of how it was made, for example by spinning molten glass into a disc that was thicker at some points.", "Glaziers often put the thicker edge at the bottom, but old panes are also found with the thick edge at the top or the side.", "Ancient glass objects, much older than medieval windows, show no sign of sagging."],
+  test:"Look closely at a very old window. Are the waves and thick parts always at the bottom?",
+  note:"Placed on the 'debunked' ring: uneven glass comes from old ways of making it."},
+ {n:"Without a suit you would freeze or explode in space",ci:[[0],[0],[1],[1]],c:4,v:3,w:"Popular in films",
+  m:[{"t":"svg","k":"vacuum","c":"Illustration of a 1960s vacuum test chamber with a person in a space suit, gauges dropping to zero, and a timer showing 'about 14 seconds' of consciousness."}],
+  src:[{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"},{"t":"Wikipedia: Effect of spaceflight on the human body","u":"https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body"}],
+  claim:"If you were exposed to space without a suit, your body would explode, your blood would boil and you would freeze solid in seconds.",
+  ev:["Exposure to vacuum does not make the body explode. Skin and tissues are strong enough to hold together.", "The main danger is lack of oxygen: a person loses consciousness within seconds, once the oxygen in the blood runs out.", "In December 1966, NASA test subject Jim LeBlanc's suit lost pressure in a vacuum chamber. He stayed conscious for about 14 seconds and recovered after the chamber was refilled.", "You would not freeze instantly either. Vacuum is a good insulator, so the body loses heat slowly. Short exposures, under about 30 seconds, are unlikely to cause permanent harm."],
+  test:"Look up how a vacuum flask keeps drinks hot. Why does a vacuum slow heat loss?",
+  note:"Placed on the 'debunked' ring: deadly, but not the way films show it."}
 );
