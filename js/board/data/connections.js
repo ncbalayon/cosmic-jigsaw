@@ -884,5 +884,9 @@ const LINKS=[
 ["Wait 30 minutes after eating before swimming", "Swallowed gum stays in your stomach for 7 years", "same", "Health warnings told to children."],
 ["Say 'Bloody Mary' in a mirror and she appears", "Ouija boards contact spirits", "same", "Games said to call up spirits."],
 ["Say 'Bloody Mary' in a mirror and she appears", "Sleep paralysis demons sit on your chest at night", "same", "Tricks of the brain read as ghosts."],
-["The coelacanth, a 'living fossil', was found alive", "'Extinct' animals still survive in hidden places", "confused", "One real rediscovery is used to argue that many extinct animals survive."]
+["The coelacanth, a 'living fossil', was found alive", "'Extinct' animals still survive in hidden places", "confused", "One real rediscovery is used to argue that many extinct animals survive."],
+["The Great Pyramid's latitude matches the speed of light", "Orion correlation theory", "same", "Giza read as a code hidden in numbers and stars."],
+["The Great Pyramid's latitude matches the speed of light", "Pyramids everywhere prove one lost civilisation", "lore", "Claims that pyramid builders had lost advanced knowledge."],
+["The Great Pyramid's latitude matches the speed of light", "The pyramids were power plants", "lore", "Modern science projected back onto the Great Pyramid."],
+["The Great Pyramid's latitude matches the speed of light", "The golden ratio is everywhere", "same", "Finding special numbers by choosing which measurements to use."]
 ];

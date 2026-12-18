@@ -1,6 +1,7 @@
 /* Where cases come from, for the world map view: case name -> [latitude, longitude, place].
    Only cases tied to a real place are listed. Add a line here when a new case has a clear location. */
 const PLACES={
+"The Great Pyramid's latitude matches the speed of light":[29.98,31.13,"Giza, Egypt"],
 "Moon landing hoax":[28.57,-80.65,"Kennedy Space Center, USA"],
 "Face on Mars":[38.9,-77.04,"NASA Viking images, USA"],
 "2012 Maya apocalypse":[17.22,-89.62,"Maya lands, Central America"],
