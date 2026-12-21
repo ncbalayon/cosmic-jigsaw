@@ -153,7 +153,8 @@ nav.site{background:#04080bcc;border-bottom:1px solid #22d3d01f}
 /* welcome */
 .welcome{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#02060899;backdrop-filter:blur(4px);padding:16px}
 .welcome[hidden]{display:none}
-.wbox{max-width:560px;width:100%;padding:28px;border-radius:14px!important;background:#07111ae8!important;max-height:calc(100svh - 32px);overflow:auto}
+.wbox{position:relative;max-width:560px;width:100%;padding:28px;border-radius:14px!important;background:#07111ae8!important;max-height:calc(100svh - 32px);overflow:auto}
+.wbox .wclose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#14142a;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .wbox h2{font-size:clamp(24px,3vw,32px);margin:14px 0 12px}
 .wbox p{color:#c9dadd;font-size:15.5px;margin:0 0 12px}
 .how{border:1px solid #22d3d033;border-radius:10px;padding:14px 16px;margin:16px 0 20px;background:#04080b99}

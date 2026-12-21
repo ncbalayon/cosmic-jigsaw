@@ -97,7 +97,7 @@ let relayout=()=>{};
 {const wd=document.getElementById('welcome'),go=document.getElementById('wgo');let seen=false;try{seen=localStorage.getItem('uvc-welcome')==='1'}catch(e){}
  const close=()=>{wd.hidden=true;try{localStorage.setItem('uvc-welcome','1')}catch(e){}};
  if(!seen){wd.hidden=false;setTimeout(()=>go.focus(),50)}
- go.addEventListener('click',close);wd.addEventListener('click',e=>{if(e.target===wd)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!wd.hidden)close()})}
+ go.addEventListener('click',close);document.getElementById('wclose').addEventListener('click',close);wd.addEventListener('click',e=>{if(e.target===wd)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!wd.hidden)close()})}
 /* tip */
 const tip=document.getElementById('tip');const hideTip=()=>tip.classList.add('gone');tip.querySelector('button').onclick=hideTip;
 /* list filter */
