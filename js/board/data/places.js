@@ -189,5 +189,6 @@ const PLACES={
 "MKUltra, the CIA's mind-control experiments":[38.95,-77.15,"Langley, Virginia, USA"],
 "Remote viewing":[39.11,-76.77,"Fort Meade, Maryland, USA"],
 "Earthquake lights are UFOs or omens":[36.2,138.25,"Japan"],
-"The Hum is a secret signal or weapon":[36.4,-105.57,"Taos, New Mexico, USA"]
+"The Hum is a secret signal or weapon":[36.4,-105.57,"Taos, New Mexico, USA"],
+"The dinosaur-killing asteroid was an alien spaceship":[21.4,-89.5,"Chicxulub, Mexico"]
 };

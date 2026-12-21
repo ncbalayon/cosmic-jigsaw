@@ -888,5 +888,10 @@ const LINKS=[
 ["The Great Pyramid's latitude matches the speed of light", "Orion correlation theory", "same", "Giza read as a code hidden in numbers and stars."],
 ["The Great Pyramid's latitude matches the speed of light", "Pyramids everywhere prove one lost civilisation", "lore", "Claims that pyramid builders had lost advanced knowledge."],
 ["The Great Pyramid's latitude matches the speed of light", "The pyramids were power plants", "lore", "Modern science projected back onto the Great Pyramid."],
-["The Great Pyramid's latitude matches the speed of light", "The golden ratio is everywhere", "same", "Finding special numbers by choosing which measurements to use."]
+["The Great Pyramid's latitude matches the speed of light", "The golden ratio is everywhere", "same", "Finding special numbers by choosing which measurements to use."],
+["The dinosaur-killing asteroid was an alien spaceship", "Tunguska was an alien ship", "same", "Both turn a natural space impact into an alien craft."],
+["The dinosaur-killing asteroid was an alien spaceship", "3I/ATLAS is an alien probe", "same", "Both call a natural space object alien technology."],
+["The dinosaur-killing asteroid was an alien spaceship", "'Oumuamua was an alien probe", "same", "Both read a natural space object as something built by aliens."],
+["The dinosaur-killing asteroid was an alien spaceship", "Ancient astronauts", "lore", "Both credit visitors from space with events in deep prehistory."],
+["The dinosaur-killing asteroid was an alien spaceship", "Dinosaurs never existed", "confused", "Both rewrite the standard story of the dinosaurs and their end."]
 ];
