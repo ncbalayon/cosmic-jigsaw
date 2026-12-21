@@ -6,7 +6,7 @@ An interactive 3D map of the conspiracy theories, myths and legends about the un
 
 ## What it is
 
-A 3D target map of over 100 conspiracy theories, myths and legends about the universe, from flat Earth, Area 51 and the Anunnaki to ghosts, the multiverse, the dark forest theory and Bakunawa, the Filipino serpent that swallows the Moon. Each theory sits on one of four rings depending on how well the evidence supports it: open science (closest to the centre), untestable, misread science or debunked.
+A 3D target map of over 300 conspiracy theories, myths and legends about the universe, from flat Earth, Area 51 and the Anunnaki to ghosts, the multiverse, the dark forest theory and Bakunawa, the Filipino serpent that swallows the Moon. Each theory sits on one of four rings depending on how well the evidence supports it: open science (closest to the centre), untestable, misread science or debunked.
 
 ## How it works
 
@@ -48,22 +48,55 @@ It works like an investigation board:
 ```
 index.html                  The Cosmic Jigsaw (markup)
 conspiracies.html           Redirect from the old address to the home page
+book.html                   The book view (PDF)
+embed.html                  Embeddable version of the map
+privacy.html                Privacy page
+admin.html                  Suggestions inbox (sign-in only)
+sw.js                       Offline support and cache
+manifest.webmanifest        Web app manifest
+sitemap.xml                 Sitemap for search engines
+icon.svg                    Browser tab icon
+og.png                      Preview image shown when the link is shared
+ACCOUNTS-SETUP.md           How to turn on sign-in and accounts
+EMAIL-ALERTS-SETUP.md       How to turn on email alerts
+LICENSE                     MIT license
+c/                          One share page per case
+book/images/                Images used by the book
 css/
+  admin.css                 Styles for the suggestions inbox
   board/base.css            Colours, type, nav, list and footer
   board/layout.css          Full-screen 3D layout, HUD, sidebar, case file
+  board/casepage.css        Styles for full-screen case pages
 js/
+  admin.js                  Suggestions inbox logic
+  board/config.js           Public site settings (sign-in and accounts)
   board/data/rings-and-themes.js     Themes and verdict rings
   board/data/theories/*.js           The cases, one file per theme
   board/data/connections.js          Strings between theories
   board/data/people-and-checkers.js  Who spread and who checked each idea
   board/data/trails.js               Guided investigation trails
+  board/data/whats-new.js            "What's new" entries
+  board/data/places.js               Places for the world map
+  board/data/world.js                World map outline
   board/art.js              Original SVG illustrations
   board/ui.js               Panels, case file, search, filters, list view
   board/scene3d.js          The 3D target map, labels and camera
   board/links.js            Share links for cases, trails and connections
+  board/casepage.js         Full-screen case and node pages
+  board/explore.js          Offline support and extra controls
+  board/extras.js           Extra panels and views
+  board/quiz.js             The quiz
+  board/helper.js           "Ask the Jigsaw" built-in helper
+  board/pages.js            Map, About and All cases page switching
+  board/accounts.js         Sign-in and accounts
+  board/more.js             More panels and views
+  board/more2.js            More panels and views
+  board/more3.js            More panels and views
+  board/more4.js            More panels and views
+  board/more5.js            More panels and views
   board/iris.js             Animated iridescent background below the map
-icon.svg                    Browser tab icon
-og.png                      Preview image shown when the link is shared
+tools/make-share-pages.py   Generates the share pages in c/
+supabase/                   Database setup and rules for accounts
 ```
 
 ### Adding a piece to the jigsaw
