@@ -96,6 +96,9 @@ js/
   board/more5.js            More panels and views
   board/iris.js             Animated iridescent background below the map
 tools/make-share-pages.py   Generates the share pages in c/
+tools/check-data.js         Checks the data for broken links, duplicates and bad citations
+tools/share-images/         Draws the share preview images and rebuilds the share pages
+docs/AI-HANDOFF.md          Project guide for any AI assistant
 supabase/                   Database setup and rules for accounts
 ```
 
@@ -106,7 +109,7 @@ supabase/                   Database setup and rules for accounts
 3. Add the people who spread it and the sources that checked it in `people-and-checkers.js`.
 4. Optionally, add it to a trail in `trails.js`.
 
-The counts on the page update automatically. To add a new theme, add it to `rings-and-themes.js`, create its file in `theories/`, and add a `<script>` line for it in `index.html`.
+The counts on the page update automatically. For the full checklist (art, share pages, data check, cache version), see [docs/AI-HANDOFF.md](docs/AI-HANDOFF.md), which also explains the whole project to any AI assistant you use. To add a new theme, add it to `rings-and-themes.js`, create its file in `theories/`, and add a `<script>` line for it in `index.html`.
 
 ## Run it locally
 

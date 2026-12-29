@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#000;font-family:Inter,Arial,sans-serif}
+#c{position:relative;width:1200px;height:630px;overflow:hidden;background:#07070d}
+#b svg{display:block;width:1200px;height:675px;margin-top:-10px}
+#ov{position:absolute;left:0;right:0;bottom:0;padding:120px 56px 36px;background:linear-gradient(transparent,#07070df0 45%)}
+#k{font:700 22px Arial;letter-spacing:.12em;text-transform:uppercase;color:#2fd6c3}
+#t{font:800 54px/1.08 Arial;color:#fff;margin:10px 0 14px;max-width:1080px}
+#r{display:inline-block;font:700 22px Arial;padding:6px 16px;border-radius:999px;border:2px solid currentColor}
+#brand{position:absolute;top:26px;left:30px;font:700 22px Arial;color:#fff;background:#07070dcc;padding:8px 16px;border-radius:999px}
+</style></head><body><div id="c"><div id="b"></div><div id="brand">The Cosmic Jigsaw</div><div id="ov"><div id="k"></div><div id="t"></div><span id="r"></span></div></div>
+<script src="../../js/board/data/rings-and-themes.js"></script>
+<script src="../../js/board/data/theories/shape-of-the-world.js"></script>
+<script src="../../js/board/data/theories/space-travel-hoaxes.js"></script>
+<script src="../../js/board/data/theories/hidden-objects-and-doom.js"></script>
+<script src="../../js/board/data/theories/aliens-and-cover-ups.js"></script>
+<script src="../../js/board/data/theories/nature-of-the-cosmos.js"></script>
+<script src="../../js/board/data/theories/alien-beings.js"></script>
+<script src="../../js/board/data/theories/spirits-and-the-unseen.js"></script>
+<script src="../../js/board/data/theories/secret-projects-and-tech.js"></script>
+<script src="../../js/board/data/theories/lost-worlds.js"></script>
+<script src="../../js/board/data/theories/myths-and-legends.js"></script>
+<script src="../../js/board/art.js"></script>
+<script>
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+window.show=i=>{const t=T[i],v=VOF(t),c=CATS[t.c];const k=t.m&&t.m.find(m=>m.t==='svg');document.getElementById('b').innerHTML=k&&ART[k.k]?ART[k.k]:'';
+document.getElementById('k').textContent=c.n;document.getElementById('k').style.color=c.c;const tt=document.getElementById('t');tt.textContent=t.n;tt.style.fontSize=(t.n.length>70?42:t.n.length>45?48:56)+'px';
+const r=document.getElementById('r');r.textContent=v.n;r.style.color=v.c;return slug(t.n)};
+window.meta=()=>T.map(t=>({n:t.n,s:slug(t.n),claim:t.claim,ev:t.ev||[],src:t.src||[],w:t.w||'',v:VOF(t).n,c:CATS[t.c].n,k:(t.m&&t.m.find(m=>m.t==='svg')||{}).k||''}));
+</script></body></html>

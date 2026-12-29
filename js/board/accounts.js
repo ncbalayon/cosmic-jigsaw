@@ -104,7 +104,7 @@ function paint(){btn.classList.toggle('in',!!user);const l=btn.querySelector('.a
  else{l.textContent='Sign in';btn.setAttribute('aria-label','Sign in');const im=btn.querySelector('img');if(im)im.remove()}}
 btn.addEventListener('click',()=>{if(!ready)return;[si,me,sg].forEach(o=>{if(!o.el.hidden)o.close()});if(user){drawMe();me.open()}else{drawSignIn();si.open()}});
 /* ---------- load Supabase only when it is set up ---------- */
-const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.async=true;
+const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';s.integrity='sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';s.crossOrigin='anonymous';s.async=true;
 s.onload=async()=>{sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});ready=true;
  const {data}=await sb.auth.getSession();user=data.session&&data.session.user;paint();if(user){pull();checkAdmin()};fire()
  sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session&&session.user;paint();if(!!was!==!!user)fire();if(!user)inbox.hidden=true;if(user&&!was){pull();si.close();checkAdmin()}

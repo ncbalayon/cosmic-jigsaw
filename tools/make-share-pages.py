@@ -1,5 +1,5 @@
 """Builds c/<slug>.html (one share page per case) and sitemap.xml.
-Input: a JSON list of cases exported from the site (see README notes in the chat).
+Input: the meta.json written by tools/share-images/make.py (which runs this script for you).
 Run: python3 tools/make-share-pages.py meta.json"""
 import json,html,sys,os
 B='https://ncbalayon.github.io/cosmic-jigsaw/'

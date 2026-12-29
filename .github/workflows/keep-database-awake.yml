@@ -1,0 +1,25 @@
+# Sends one small request a day to the site's Supabase database, so the free plan
+# is less likely to pause it for inactivity. It uses the public key only (the same
+# one the site publishes in js/board/config.js). No secrets are needed.
+# If the request fails, GitHub marks the run as failed and can email the repo owner.
+name: Keep database awake
+on:
+  schedule:
+    - cron: '23 3 * * *'   # every day at 03:23 UTC (11:23 in the Philippines)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the database for the poll totals
+        run: |
+          URL=$(grep -oP "supabaseUrl:'\K[^']+" js/board/config.js)
+          KEY=$(grep -oP "supabaseAnonKey:'\K[^']+" js/board/config.js)
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 20 --max-time 60 \
+            -X POST "$URL/rest/v1/rpc/belief_ranking" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' -o /dev/null
+          echo "Database answered."
