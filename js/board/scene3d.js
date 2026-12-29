@@ -177,10 +177,14 @@ function frame(){requestAnimationFrame(frame);
 const prio=T.map((t,i)=>i).sort((a,b)=>ncount(T[b].n)-ncount(T[a].n));const rank=[];prio.forEach((i,k)=>rank[i]=k);
 const lp=new E.Vector3();
 function scr(p,dy){lp.copy(p);lp.y+=dy;lp.project(cam);if(lp.z>1||Math.abs(lp.x)>1.05||Math.abs(lp.y)>1.05)return null;return[(lp.x*.5+.5)*stage.clientWidth,(-lp.y*.5+.5)*stage.clientHeight]}
-function placeLabels(){const placed=[];const W=stage.clientWidth;
+/* Areas covered by buttons on top of the map: labels are never placed there. Measured again about twice a second. */
+let btnAreas=[],btnTick=0;
+function buttonAreas(){if(btnTick++%30===0){const s=stage.getBoundingClientRect();btnAreas=[...document.querySelectorAll('.zoom button,.paneltoggle,.sidebtn,.hp-fab')].map(b=>b.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>[r.left-s.left-4,r.top-s.top-4,r.right-s.left+4,r.bottom-s.top+4])}return btnAreas}
+function placeLabels(){const placed=[...buttonAreas()];const W=stage.clientWidth;
  const put=(el,xy,force)=>{if(!xy){el.style.display='none';return}
   if(el._w==null||el._w===0){el.style.display='';el._w=el.offsetWidth;el._h=el.offsetHeight}
-  const w=el._w,h=el._h,x0=xy[0]-w/2-2,y0=xy[1]-h/2-2,x1=x0+w+4,y1=y0+h+4;
+  const w=el._w,h=el._h;/* slide a label in from the edge so its whole name can be read */if(w+12<W)xy=[Math.min(Math.max(xy[0],w/2+6),W-w/2-6),xy[1]];
+  const x0=xy[0]-w/2-2,y0=xy[1]-h/2-2,x1=x0+w+4,y1=y0+h+4;
   if(!force&&!allLabels&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){el.style.display='none';return}
   placed.push([x0,y0,x1,y1]);el.style.display='';el.style.left=xy[0]+'px';el.style.top=xy[1]+'px'};
  const forcedT=i=>i===hov||i===sel||(focus&&focus.mode!=='t'&&focus.t.has(i));

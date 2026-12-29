@@ -182,10 +182,10 @@ These live only in Supabase (Edge Functions > Secrets) and must never be written
 2. Optional: run `supabase/tighten.sql` in the Supabase SQL editor (tidier, faster database rules). Its `rls_auto_enable` line was already applied on 29 December.
 3. Delete the test suggestion ("Test: email alerts") from the inbox if it is still there.
 4. Remove the old `https://neilbalayon.github.io/cosmic-jigsaw/` entry from Supabase's redirect URLs.
-5. Sources: 138 cases cite only Wikipedia (35 of them debunked). Health cases are done except indigo children. 73 more cases got papers, NASA, NOAA, USGS or museum sources on 29 Dec 2026. Recheck the Havana syndrome case now and then: JAMA put its two main studies under an expression of concern in December 2026.
+5. Sources: 118 cases cite only Wikipedia (15 of them debunked, mostly folklore with no better source found yet). Health cases are done except indigo children. 93 more cases got papers, NASA, NOAA, USGS or museum sources on 29 Dec 2026. Recheck the Havana syndrome case now and then: JAMA put its two main studies under an expression of concern in December 2026.
 6. Speed: the page loads 37 scripts (about 440 KB compressed) up front. Art and extra features could load later.
 7. Loose pieces: 20 cases have fewer than two connections and 42 are not in any trail.
-8. Phone map: some labels run off the edges and sit under the zoom buttons. World map pins overlap in dense areas such as Egypt.
+8. World map pins overlap in dense areas such as Egypt.
 9. There is no visitor counter. If one is added, choose a privacy-friendly one and update `privacy.html`.
 
 The sign-in library is pinned to one version with an integrity hash in `js/board/accounts.js` and `admin.html`. To update it, change the version and the hash together in both files, or sign-in will stop loading.
@@ -201,3 +201,4 @@ GitHub turns off scheduled workflows in public repositories after 60 days withou
 - 18 Dec 2026: added "The Great Pyramid's latitude matches the speed of light" (Lost worlds, ring 2).
 - 21 Dec 2026: added "The dinosaur-killing asteroid was an alien spaceship" (Aliens and cover-ups, ring 3) and a close button on the welcome box.
 - 29 Dec 2026: corrected the shocked quartz evidence in that case, fixed the welcome box on phones, pinned the sign-in library, closed an exposed database function, and added the daily database request, this guide and the data tools.
+- 29 Dec 2026 (later): stronger sources for 108 cases, with several factual corrections; phone map labels stay on screen and off the buttons; zoom buttons sit in a row under the map on phones, and the map fits phones held sideways.
